@@ -254,12 +254,15 @@ async function main() {
   }
 
   if (cmd === 'status') {
+    let found = 0;
     for (const mode of ['paper', 'nuvem', 'testnet', 'live']) {
       const s = readJson(join(DIRS.state, `${mode}-${cfg.symbol}.json`));
       if (!s) continue;
+      found += 1;
       console.log(terminalPanel(s.last, `PA Bot [${mode} · ${cfg.symbol}]`));
       console.log(`Operações registradas: ${s.broker.trades.length} · atualizado ${new Date(s.updatedAt).toLocaleString('pt-BR')}\n`);
     }
+    if (!found) console.log(`Ainda não há análise salva para ${cfg.symbol}: o bot salva a primeira quando fechar um candle de ${cfg.intervalMinutes} min rodando.`);
     if (existsSync(STOP_FILE)) console.log('⚠ Parada de emergência LIGADA.');
     return;
   }
