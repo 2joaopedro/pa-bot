@@ -1,0 +1,16 @@
+{
+  "name": "pa-bot",
+  "version": "0.1.0",
+  "description": "Bot experimental de Price Action (continuação de tendência) para BTC/USDT na Binance Spot. Simulação por padrão.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "backtest": "node src/cli.js backtest",
+    "paper": "node src/cli.js paper",
+    "status": "node src/cli.js status",
+    "kill": "node src/cli.js kill",
+    "live": "node src/cli.js live"
+  }
+}

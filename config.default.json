@@ -1,0 +1,58 @@
+{
+  "symbol": "BTCUSDT",
+  "intervalMinutes": 15,
+  "contextMinutes": [60, 240],
+  "initialCapital": 17,
+  "risk": {
+    "riskPct": 0.5,
+    "rrTarget": 2,
+    "minNetRR": 1.5,
+    "maxDayLossPct": 1.5,
+    "maxTradesDay": 3,
+    "maxConsecLoss": 2,
+    "maxStopPct": 2,
+    "feePct": 0.1,
+    "slipPct": 0.02,
+    "cashBufferPct": 2
+  },
+  "exchange": {
+    "lotStep": 0.00001,
+    "minQty": 0.00001,
+    "minNotional": 5,
+    "tickSize": 0.01
+  },
+  "structure": {
+    "pivotLen": 3,
+    "atrLen": 14,
+    "pbLen": 12,
+    "pbMinAtr": 1,
+    "supTolAtr": 0.5,
+    "stopLook": 5,
+    "stopBufAtr": 0.2,
+    "minRoomR": 2
+  },
+  "patterns": {
+    "hammerWick": 2,
+    "hammerClose": 0.6,
+    "haramiMax": 0.5,
+    "useVol": false,
+    "volMult": 1,
+    "volLen": 20
+  },
+  "exits": {
+    "exitOnBreak": true
+  },
+  "backtest": {
+    "days": 365,
+    "warmupBars": 1000,
+    "devPct": 70
+  },
+  "safety": {
+    "maxDataDelayBars": 2,
+    "stopLimitGapPct": 0.3
+  },
+  "live": {
+    "enabled": false,
+    "baseUrl": "https://testnet.binance.vision"
+  }
+}

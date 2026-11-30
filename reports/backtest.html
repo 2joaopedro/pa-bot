@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backtest — BTCUSDT 15m</title><style>
+:root{--bg:#0f1115;--fg:#e8e8e8;--mut:#9aa0a6;--card:#181b22;--line:#2a2f3a;--ok:#3ecf8e;--no:#ef5350;--buy:#3ecf8e;--wait:#f5c542;--hold:#4fc3f7;--sell:#ff9800}
+@media (prefers-color-scheme: light){:root{--bg:#f7f7f8;--fg:#1d1d1f;--mut:#5f6368;--card:#fff;--line:#e3e3e6}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px}
+main{max-width:1100px;margin:auto}h1{margin:0 0 4px}h3{margin:0 0 8px}small,.sub{color:var(--mut)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.grid section{margin:0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:500}
+.checks{list-style:none;padding:0;margin:0}.checks li{padding:3px 0}.ok span{color:var(--ok)}.no span{color:var(--no)}
+.decision{display:flex;gap:14px;align-items:center}.badge{font-weight:700;font-size:22px;padding:8px 16px;border-radius:8px;color:#111}
+.BUY{background:var(--buy)}.WAIT{background:var(--wait)}.HOLD{background:var(--hold)}.SELL{background:var(--sell)}
+.pos{color:var(--ok)}.neg{color:var(--no)}.warn{border-color:var(--wait)}
+</style></head><body><main>
+<h1>Backtest — BTCUSDT 15m</h1><p class="sub">365 dias · capital inicial US$ 17 · taxa 0.1% + slippage 0.02% por lado · desenvolvimento = 70% iniciais</p>
+<section class="warn"><strong>Hipótese experimental.</strong> Não é recomendação de investimento. Resultados passados não garantem resultados futuros.</section>
+<section class="decision"><div class="badge WAIT">WAIT</div>
+  <div><strong>Contexto dos tempos maiores não está em alta</strong><br><small>29/11/2026, 21:44:59 · BTC 60.057,37</small></div></section>
+  <div class="grid">
+   <section><h3>Contexto</h3><table>
+    <tr><th>15m</th><td>Lateralização</td></tr>
+    <tr><th>1h</th><td>Lateralização</td></tr><tr><th>4h</th><td>Lateralização</td></tr>
+    <tr><th>Suporte</th><td>58.764,06</td></tr>
+    <tr><th>Resistência</th><td>61.000,00</td></tr>
+    <tr><th>Padrão de candle</th><td>Martelo</td></tr>
+    <tr><th>Volume / média</th><td>0,45×</td></tr>
+   </table></section>
+   <section><h3>Condições</h3><ul class="checks"><li class="ok"><span>✔</span> Dentro da amostra</li><li class="ok"><span>✔</span> Sem parada de emergência</li><li class="ok"><span>✔</span> Dados atualizados</li><li class="ok"><span>✔</span> Limite de perda diária</li><li class="ok"><span>✔</span> Perdas seguidas no dia</li><li class="ok"><span>✔</span> Entradas do dia</li><li class="no"><span>✘</span> Contexto 1h e 4h em alta</li><li class="no"><span>✘</span> Topos e fundos ascendentes (15m)</li><li class="no"><span>✘</span> Correção (pullback)</li><li class="ok"><span>✔</span> Estrutura de alta preservada</li><li class="no"><span>✘</span> Perto do suporte</li><li class="ok"><span>✔</span> Candle de retomada</li><li class="ok"><span>✔</span> Stop técnico aceitável</li><li class="no"><span>✘</span> Espaço até a resistência</li><li class="ok"><span>✔</span> Capital e quantidade mínima</li><li class="ok"><span>✔</span> R:R depois dos custos (1.53)</li></ul></section>
+   <section><h3>Plano (se entrasse agora)</h3><table>
+    <tr><th>Entrada</th><td>60.057,37</td></tr><tr><th>Stop</th><td>59.274,24</td></tr>
+    <tr><th>Alvo</th><td>61.623,63</td></tr><tr><th>Quantidade</th><td>0.00009 BTC</td></tr>
+    <tr><th>Risco</th><td>US$ 0,083</td></tr><tr><th>Retorno potencial</th><td>US$ 0,128</td></tr>
+    <tr><th>Custos estimados</th><td>US$ 0,013</td></tr><tr><th>Invalidação</th><td>fechar abaixo de 58.764,06</td></tr>
+   </table></section>
+  </div>
+<div class="grid"><section><h3>Tudo</h3><table><tr><th>Operações</th><td>0</td></tr><tr><th>Taxa de acerto</th><td>0,0% (0/0)</td></tr><tr><th>Lucro/prejuízo líquido</th><td>US$ 0,000 (0,00%)</td></tr><tr><th>Profit factor</th><td>0,00</td></tr><tr><th>Expectativa por operação</th><td>US$ 0,0000 (0,00 R)</td></tr><tr><th>Drawdown máximo</th><td>US$ 0,000 (0,00%)</td></tr><tr><th>Custos (taxas)</th><td>US$ 0,000</td></tr><tr><th>Maior sequência de perdas</th><td>0</td></tr><tr><th>Só comprar e segurar</th><td>-34,91%</td></tr></table></section><section><h3>Desenvolvimento</h3><table><tr><th>Operações</th><td>0</td></tr><tr><th>Taxa de acerto</th><td>0,0% (0/0)</td></tr><tr><th>Lucro/prejuízo líquido</th><td>US$ 0,000 (0,00%)</td></tr><tr><th>Profit factor</th><td>0,00</td></tr><tr><th>Expectativa por operação</th><td>US$ 0,0000 (0,00 R)</td></tr><tr><th>Drawdown máximo</th><td>US$ 0,000 (0,00%)</td></tr><tr><th>Custos (taxas)</th><td>US$ 0,000</td></tr><tr><th>Maior sequência de perdas</th><td>0</td></tr><tr><th>Só comprar e segurar</th><td>-31,60%</td></tr></table></section><section><h3>Validação (fora da amostra)</h3><table><tr><th>Operações</th><td>0</td></tr><tr><th>Taxa de acerto</th><td>0,0% (0/0)</td></tr><tr><th>Lucro/prejuízo líquido</th><td>US$ 0,000 (0,00%)</td></tr><tr><th>Profit factor</th><td>0,00</td></tr><tr><th>Expectativa por operação</th><td>US$ 0,0000 (0,00 R)</td></tr><tr><th>Drawdown máximo</th><td>US$ 0,000 (0,00%)</td></tr><tr><th>Custos (taxas)</th><td>US$ 0,000</td></tr><tr><th>Maior sequência de perdas</th><td>0</td></tr><tr><th>Só comprar e segurar</th><td>-4,85%</td></tr></table></section></div>
+<section><h3>Por regime de mercado</h3><table><tr><th>Regime</th><th>Meses</th><th>Operações</th><th>Resultado</th></tr>
+    <tr><td>Alta</td><td>4</td><td>0</td><td>US$ 0,000</td></tr><tr><td>Baixa</td><td>6</td><td>0</td><td>US$ 0,000</td></tr><tr><td>Lateral</td><td>2</td><td>0</td><td>US$ 0,000</td></tr></table></section>
+    <section><h3>Por que o bot aguardou (candles)</h3><table><tr><td>Contexto dos tempos maiores não está em alta</td><td>31459</td></tr><tr><td>15m sem topos e fundos ascendentes</td><td>1628</td></tr><tr><td>Preço longe de um suporte relevante</td><td>460</td></tr><tr><td>Correção rompeu o último fundo — estrutura comprometida</td><td>226</td></tr><tr><td>Sem candle fechado de retomada compradora</td><td>120</td></tr><tr><td>Sem correção relevante (pullback)</td><td>95</td></tr></table></section>
+<section><h3>Histórico de operações</h3><p>Nenhuma operação.</p></section>
+</main></body></html>

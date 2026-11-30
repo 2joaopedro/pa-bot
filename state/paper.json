@@ -1,0 +1,168 @@
+{
+  "broker": {
+    "cash": 17,
+    "position": null,
+    "pending": null,
+    "trades": []
+  },
+  "engine": {
+    "risk": {
+      "dayEquity": 17,
+      "tradesDay": 0,
+      "lossStreak": 0
+    },
+    "day": 20787
+  },
+  "lastBar": 1795999500000,
+  "last": {
+    "time": 1796000399999,
+    "close": 60189.24,
+    "pattern": null,
+    "support": 58764.06,
+    "resistance": 61000,
+    "volumeRatio": 0.3854085342895835,
+    "gates": [
+      {
+        "key": "sample",
+        "label": "Dentro da amostra",
+        "ok": true,
+        "fail": "Fora da amostra selecionada"
+      },
+      {
+        "key": "kill",
+        "label": "Sem parada de emergência",
+        "ok": true,
+        "fail": "Parada de emergência ativada"
+      },
+      {
+        "key": "data",
+        "label": "Dados atualizados",
+        "ok": true,
+        "fail": "Dados desatualizados — aguardando conexão"
+      },
+      {
+        "key": "dayLoss",
+        "label": "Limite de perda diária",
+        "ok": true,
+        "fail": "Limite de perda diária atingido"
+      },
+      {
+        "key": "streak",
+        "label": "Perdas seguidas no dia",
+        "ok": true,
+        "fail": "Perdas seguidas no dia — pausado até amanhã"
+      },
+      {
+        "key": "trades",
+        "label": "Entradas do dia",
+        "ok": true,
+        "fail": "Máximo de entradas do dia atingido"
+      }
+    ],
+    "conditions": [
+      {
+        "key": "c1",
+        "label": "Contexto 1h e 4h em alta",
+        "ok": false,
+        "fail": "Contexto dos tempos maiores não está em alta"
+      },
+      {
+        "key": "c2",
+        "label": "Topos e fundos ascendentes (15m)",
+        "ok": false,
+        "fail": "15m sem topos e fundos ascendentes"
+      },
+      {
+        "key": "c3",
+        "label": "Correção (pullback)",
+        "ok": false,
+        "fail": "Sem correção relevante (pullback)"
+      },
+      {
+        "key": "c4",
+        "label": "Estrutura de alta preservada",
+        "ok": true,
+        "fail": "Correção rompeu o último fundo — estrutura comprometida"
+      },
+      {
+        "key": "c5",
+        "label": "Perto do suporte",
+        "ok": false,
+        "fail": "Preço longe de um suporte relevante"
+      },
+      {
+        "key": "c6",
+        "label": "Candle de retomada",
+        "ok": false,
+        "fail": "Sem candle fechado de retomada compradora"
+      },
+      {
+        "key": "c7",
+        "label": "Stop técnico aceitável",
+        "ok": true,
+        "fail": "Stop técnico inválido ou distante demais"
+      },
+      {
+        "key": "c8",
+        "label": "Espaço até a resistência",
+        "ok": true,
+        "fail": "Pouco espaço até a próxima resistência"
+      },
+      {
+        "key": "c9",
+        "label": "Capital e quantidade mínima",
+        "ok": true,
+        "fail": "Capital insuficiente para a quantidade mínima da corretora"
+      },
+      {
+        "key": "c10",
+        "label": "R:R depois dos custos (1.20)",
+        "ok": false,
+        "fail": "R:R depois dos custos abaixo do mínimo"
+      }
+    ],
+    "allOk": false,
+    "reason": "Contexto dos tempos maiores não está em alta",
+    "plan": {
+      "entry": 60189.24,
+      "stop": 59791.460436858855,
+      "tp": 60984.79912628228,
+      "invalidation": 58764.06,
+      "qty": 0.00015,
+      "notional": 9.028386,
+      "costs": 0.0216681264,
+      "riskFin": 0.0813350608711714,
+      "retFin": 0.09766574254234281,
+      "netRR": 1.2007828050567022,
+      "riskUnit": 397.7795631411427,
+      "riskAmt": 0.085
+    },
+    "decision": "WAIT",
+    "market": {
+      "base": "Lateralização",
+      "context": [
+        {
+          "minutes": 60,
+          "label": "Lateralização"
+        },
+        {
+          "minutes": 240,
+          "label": "Lateralização"
+        }
+      ]
+    },
+    "position": null,
+    "risk": {
+      "dayEquity": 17,
+      "tradesDay": 0,
+      "lossStreak": 0,
+      "dayPnLPct": 0,
+      "dayLossOk": true,
+      "streakOk": true,
+      "tradesOk": true
+    },
+    "equity": 17,
+    "events": []
+  },
+  "updatedAt": 1796000628683
+}
