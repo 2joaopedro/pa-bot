@@ -1,6 +1,7 @@
 # Roda o PA Bot sem parar neste PC (modo SIMULAÇÃO, dinheiro fictício).
 # Se o processo cair (falta de internet, erro), espera 30 s e reinicia.
 # Log: logs\bot.log   ·   Parar: parar-bot.ps1   ·   Emergência: node src\cli.js kill
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 Set-Location -Path $PSScriptRoot
 New-Item -ItemType Directory -Force -Path logs | Out-Null
 $log = Join-Path $PSScriptRoot 'logs\bot.log'
