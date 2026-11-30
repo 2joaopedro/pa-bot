@@ -2,8 +2,8 @@ import { fetchKlines, fetchRecent } from '../src/marketData.js';
 import { analyzeTimeframe, synthesize, botDecisionNow } from '../src/analysis/index.js';
 
 const LC = window.LightweightCharts;
-const SYMBOL = 'BTCUSDT';
-const LISTING = Date.UTC(2017, 7, 17); // início do BTCUSDT na Binance
+let SYMBOL = 'BTCUSDT'; // vem do config (config.json sobrescreve config.default.json)
+const LISTING = Date.UTC(2017, 7, 17); // início do BTC na Binance; a API devolve a partir do primeiro candle existente
 const MAX_HISTORY_BARS = 20000; // limite para períodos curtos no "histórico completo"
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -290,7 +290,24 @@ function buildControls() {
 }
 
 async function main() {
-  state.cfg = await (await fetch('../config.default.json')).json();
+  const base = await (await fetch('../config.default.json')).json();
+  let over = {};
+  try {
+    const r = await fetch('../config.json');
+    if (r.ok) over = await r.json();
+  } catch {
+    /* sem config.json: usa só o padrão */
+  }
+  const merge = (a, b) => {
+    const o = { ...a };
+    for (const [k, v] of Object.entries(b)) o[k] = v && typeof v === 'object' && !Array.isArray(v) && a[k] && typeof a[k] === 'object' ? merge(a[k], v) : v;
+    return o;
+  };
+  state.cfg = merge(base, over);
+  SYMBOL = state.cfg.symbol;
+  const pair = SYMBOL.replace(state.cfg.quoteAsset, '') + '/' + state.cfg.quoteAsset;
+  document.querySelector('.brand span').textContent = `${pair} · Binance Spot`;
+  document.title = `PA Bot — ${pair}`;
   if (!state.cfg.analysis.timeframes.some((x) => x.minutes === state.tf)) state.tf = 240;
   buildControls();
   await refreshAll(true);

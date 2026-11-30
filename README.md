@@ -41,6 +41,17 @@ node src/cli.js live --confirm-live   # modo real — bloqueado por padrão (vej
 O modo `paper` imprime o painel no terminal a cada candle e atualiza `reports/painel-paper.html`
 (abra no navegador). O histórico de decisões fica em `state/paper-decisoes.jsonl`.
 
+## Rodando no PC (24h)
+
+O bot fica em `C:\Users\joaop\pa-bot` e uma tarefa do Windows ("PA Bot (simulacao)") roda `iniciar-bot.ps1`
+escondido a cada login, reiniciando sozinho se cair. Ele só funciona com o PC **ligado e sem hibernar**.
+- Ver a última decisão: `node src\cli.js status`
+- Log: `logs\bot.log`
+- Parar: `.\parar-bot.ps1`
+- Emergência: `node src\cli.js kill` (desligar: `kill --off`)
+
+Par atual: **BTC/BRL** com R$ 200 fictícios (em `config.json`). Para voltar a BTC/USDT, apague `config.json`.
+
 ## Configuração
 
 Valores padrão em `config.default.json`. Para mudar, crie `config.json` só com o que quer trocar, por exemplo:

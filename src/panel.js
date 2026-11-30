@@ -2,6 +2,12 @@ const fmt = (x, d = 2) => (x == null || Number.isNaN(x) ? '—' : Number(x).toLo
 const dt = (t) => (t ? new Date(t).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }) : '—');
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 
+/** Símbolo da moeda de cotação nos painéis (ex.: "R$" para BTC/BRL, "US$" para BTC/USDT). */
+let CUR = 'US$';
+export function setCurrency(symbol) {
+  CUR = symbol || 'US$';
+}
+
 /** Painel no terminal para a última análise. */
 export function terminalPanel(a, title = 'PA Bot') {
   if (!a) return `${title}: ainda sem análise (aguardando o próximo candle fechado)`;
@@ -13,8 +19,8 @@ export function terminalPanel(a, title = 'PA Bot') {
   for (const c of [...a.gates, ...a.conditions]) L.push(`  ${c.ok ? '✔' : '✘'} ${c.label}`);
   const p = a.plan;
   L.push(`Plano: entrada ${fmt(p.entry)} · stop ${fmt(p.stop)} · alvo ${fmt(p.tp)} · qtd ${p.qty} BTC`);
-  L.push(`Risco US$ ${fmt(p.riskFin, 3)} · retorno US$ ${fmt(p.retFin, 3)} · custos US$ ${fmt(p.costs, 3)}`);
-  L.push(`Hoje: ${a.risk.tradesDay} entradas · ${a.risk.lossStreak} perdas seguidas · P&L ${fmt(a.risk.dayPnLPct)}% · Patrimônio US$ ${fmt(a.equity)}`);
+  L.push(`Risco ${CUR} ${fmt(p.riskFin, 3)} · retorno ${CUR} ${fmt(p.retFin, 3)} · custos ${CUR} ${fmt(p.costs, 3)}`);
+  L.push(`Hoje: ${a.risk.tradesDay} entradas · ${a.risk.lossStreak} perdas seguidas · P&L ${fmt(a.risk.dayPnLPct)}% · Patrimônio ${CUR} ${fmt(a.equity)}`);
   if (a.position) L.push(`Posição: ${a.position.qty} BTC a ${fmt(a.position.entry)} · stop ${fmt(a.position.stop)} · alvo ${fmt(a.position.tp)}`);
   return L.join('\n');
 }
@@ -26,20 +32,20 @@ export function statusMarkdown(a, { trades = [], equity, initialCapital, mode = 
   if (!a) return L.concat('Ainda sem análise: aguardando o próximo candle de 15m fechar.').join('\n');
   const net = equity - initialCapital;
   L.push(`## ${a.decision} — ${a.reason}`, '');
-  L.push(`Candle de ${dt(a.time)} · BTC **${fmt(a.close)}** · Patrimônio fictício **US$ ${fmt(equity, 4)}** (${net >= 0 ? '+' : ''}${fmt(net, 4)})`, '');
+  L.push(`Candle de ${dt(a.time)} · BTC **${fmt(a.close)}** · Patrimônio fictício **${CUR} ${fmt(equity, 4)}** (${net >= 0 ? '+' : ''}${fmt(net, 4)})`, '');
   L.push('| Contexto | Leitura |', '|---|---|', `| 15m | ${a.market.base} |`);
   for (const x of a.market.context) L.push(`| ${x.minutes / 60}h | ${x.label} |`);
   L.push(`| Suporte | ${fmt(a.support)} |`, `| Resistência | ${fmt(a.resistance)} |`, `| Padrão de candle | ${a.pattern || 'nenhum'} |`, '');
   L.push('### Condições', '');
   for (const c of [...a.gates, ...a.conditions]) L.push(`- ${c.ok ? '✅' : '❌'} ${c.label}`);
   const p = a.plan;
-  L.push('', '### Plano (se entrasse agora)', '', `Entrada ${fmt(p.entry)} · Stop ${fmt(p.stop)} · Alvo ${fmt(p.tp)} · ${p.qty} BTC · Risco US$ ${fmt(p.riskFin, 3)} · Retorno US$ ${fmt(p.retFin, 3)} · Custos US$ ${fmt(p.costs, 3)}`, '');
+  L.push('', '### Plano (se entrasse agora)', '', `Entrada ${fmt(p.entry)} · Stop ${fmt(p.stop)} · Alvo ${fmt(p.tp)} · ${p.qty} BTC · Risco ${CUR} ${fmt(p.riskFin, 3)} · Retorno ${CUR} ${fmt(p.retFin, 3)} · Custos ${CUR} ${fmt(p.costs, 3)}`, '');
   if (a.position) L.push(`**Posição aberta:** ${a.position.qty} BTC a ${fmt(a.position.entry)} · stop ${fmt(a.position.stop)} · alvo ${fmt(a.position.tp)}`, '');
   L.push(`### Operações (${trades.length})`, '');
   if (!trades.length) L.push('Nenhuma ainda.');
   else {
     L.push('| Entrada | Saída | Preço entrada | Preço saída | Resultado | Motivo |', '|---|---|---|---|---|---|');
-    for (const t of trades.slice(-30).reverse()) L.push(`| ${dt(t.entryTime)} | ${dt(t.exitTime)} | ${fmt(t.entry)} | ${fmt(t.exit)} | US$ ${fmt(t.pnl, 4)} | ${t.reason} |`);
+    for (const t of trades.slice(-30).reverse()) L.push(`| ${dt(t.entryTime)} | ${dt(t.exitTime)} | ${fmt(t.entry)} | ${fmt(t.exit)} | ${CUR} ${fmt(t.pnl, 4)} | ${t.reason} |`);
   }
   L.push('', '_Hipótese experimental, dinheiro fictício. Não é recomendação de investimento._');
   return L.join('\n');
@@ -50,11 +56,11 @@ function metricsTable(title, m) {
   const rows = [
     ['Operações', m.trades],
     ['Taxa de acerto', `${fmt(m.winRate, 1)}% (${m.wins}/${m.trades})`],
-    ['Lucro/prejuízo líquido', `US$ ${fmt(m.net, 3)} (${fmt(m.netPct)}%)`],
+    ['Lucro/prejuízo líquido', `${CUR} ${fmt(m.net, 3)} (${fmt(m.netPct)}%)`],
     ['Profit factor', pf],
-    ['Expectativa por operação', `US$ ${fmt(m.expectancy, 4)} (${fmt(m.expectancyR)} R)`],
-    ['Drawdown máximo', `US$ ${fmt(m.maxDrawdown, 3)} (${fmt(m.maxDrawdownPct)}%)`],
-    ['Custos (taxas)', `US$ ${fmt(m.fees, 3)}`],
+    ['Expectativa por operação', `${CUR} ${fmt(m.expectancy, 4)} (${fmt(m.expectancyR)} R)`],
+    ['Drawdown máximo', `${CUR} ${fmt(m.maxDrawdown, 3)} (${fmt(m.maxDrawdownPct)}%)`],
+    ['Custos (taxas)', `${CUR} ${fmt(m.fees, 3)}`],
     ['Maior sequência de perdas', m.maxLossStreak],
     ['Só comprar e segurar', `${fmt(m.buyHoldPct)}%`],
   ];
@@ -82,8 +88,8 @@ function analysisBlock(a) {
    <section><h3>Plano (se entrasse agora)</h3><table>
     <tr><th>Entrada</th><td>${esc(fmt(p.entry))}</td></tr><tr><th>Stop</th><td>${esc(fmt(p.stop))}</td></tr>
     <tr><th>Alvo</th><td>${esc(fmt(p.tp))}</td></tr><tr><th>Quantidade</th><td>${esc(p.qty)} BTC</td></tr>
-    <tr><th>Risco</th><td>US$ ${esc(fmt(p.riskFin, 3))}</td></tr><tr><th>Retorno potencial</th><td>US$ ${esc(fmt(p.retFin, 3))}</td></tr>
-    <tr><th>Custos estimados</th><td>US$ ${esc(fmt(p.costs, 3))}</td></tr><tr><th>Invalidação</th><td>fechar abaixo de ${esc(fmt(p.invalidation))}</td></tr>
+    <tr><th>Risco</th><td>${CUR} ${esc(fmt(p.riskFin, 3))}</td></tr><tr><th>Retorno potencial</th><td>${CUR} ${esc(fmt(p.retFin, 3))}</td></tr>
+    <tr><th>Custos estimados</th><td>${CUR} ${esc(fmt(p.costs, 3))}</td></tr><tr><th>Invalidação</th><td>fechar abaixo de ${esc(fmt(p.invalidation))}</td></tr>
    </table></section>
   </div>`;
 }
@@ -94,7 +100,7 @@ function tradesTable(trades) {
   ${trades
     .map(
       (t) => `<tr><td>${esc(dt(t.entryTime))}</td><td>${esc(dt(t.exitTime))}</td><td>${esc(fmt(t.entry))}</td><td>${esc(fmt(t.exit))}</td><td>${esc(t.qty)}</td>
-      <td class="${t.pnl > 0 ? 'pos' : 'neg'}">US$ ${esc(fmt(t.pnl, 4))}</td><td>${esc(fmt(t.rMultiple))}</td><td>${esc(t.reason)}</td></tr>`,
+      <td class="${t.pnl > 0 ? 'pos' : 'neg'}">${CUR} ${esc(fmt(t.pnl, 4))}</td><td>${esc(fmt(t.rMultiple))}</td><td>${esc(t.reason)}</td></tr>`,
     )
     .join('')}</table>`;
 }

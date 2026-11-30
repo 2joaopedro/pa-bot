@@ -8,7 +8,9 @@ import { Engine } from './engine.js';
 import { PaperBroker } from './paperBroker.js';
 import { LiveBroker } from './liveBroker.js';
 import { runBacktest, regimes, byRegime } from './backtest.js';
-import { terminalPanel, htmlReport, statusMarkdown } from './panel.js';
+import { terminalPanel, htmlReport, statusMarkdown, setCurrency } from './panel.js';
+
+let CUR = 'US$'; // definido pelo config (currencySymbol) em main()
 
 const args = process.argv.slice(2);
 const cmd = args[0];
@@ -67,21 +69,21 @@ async function backtest(cfg) {
   const reg = byRegime(full.trades, months);
 
   const line = (name, r) =>
-    `${name.padEnd(16)} ${String(r.metrics.trades).padStart(4)} op · acerto ${fmt(r.metrics.winRate, 1)}% · líquido US$ ${fmt(r.metrics.net, 3)} (${fmt(r.metrics.netPct)}%) · PF ${r.metrics.profitFactor === Infinity ? '∞' : fmt(r.metrics.profitFactor)} · DD ${fmt(r.metrics.maxDrawdownPct)}% · B&H ${fmt(r.metrics.buyHoldPct)}%`;
+    `${name.padEnd(16)} ${String(r.metrics.trades).padStart(4)} op · acerto ${fmt(r.metrics.winRate, 1)}% · líquido ${CUR} ${fmt(r.metrics.net, 3)} (${fmt(r.metrics.netPct)}%) · PF ${r.metrics.profitFactor === Infinity ? '∞' : fmt(r.metrics.profitFactor)} · DD ${fmt(r.metrics.maxDrawdownPct)}% · B&H ${fmt(r.metrics.buyHoldPct)}%`;
   console.log(line('Tudo', full));
   console.log(line('Desenvolvimento', dev));
   console.log(line('Validação', val));
-  console.log('Por regime de mercado (meses):', Object.entries(reg).map(([k, v]) => `${k}: ${v.months} meses, ${v.trades} op, US$ ${fmt(v.pnl, 3)}`).join(' | '));
+  console.log('Por regime de mercado (meses):', Object.entries(reg).map(([k, v]) => `${k}: ${v.months} meses, ${v.trades} op, ${CUR} ${fmt(v.pnl, 3)}`).join(' | '));
   const top = Object.entries(full.waitReasons).sort((a, b) => b[1] - a[1]).slice(0, 6);
   console.log('Motivos mais comuns para aguardar:');
   for (const [r, c] of top) console.log(`  ${String(c).padStart(6)}× ${r}`);
 
   const extra = `<section><h3>Por regime de mercado</h3><table><tr><th>Regime</th><th>Meses</th><th>Operações</th><th>Resultado</th></tr>
-    ${Object.entries(reg).map(([k, v]) => `<tr><td>${k}</td><td>${v.months}</td><td>${v.trades}</td><td>US$ ${fmt(v.pnl, 3)}</td></tr>`).join('')}</table></section>
+    ${Object.entries(reg).map(([k, v]) => `<tr><td>${k}</td><td>${v.months}</td><td>${v.trades}</td><td>${CUR} ${fmt(v.pnl, 3)}</td></tr>`).join('')}</table></section>
     <section><h3>Por que o bot aguardou (candles)</h3><table>${top.map(([r, c]) => `<tr><td>${r}</td><td>${c}</td></tr>`).join('')}</table></section>`;
   const html = htmlReport({
     title: `Backtest — ${cfg.symbol} ${cfg.intervalMinutes}m`,
-    subtitle: `${days} dias · capital inicial US$ ${cfg.initialCapital} · taxa ${cfg.risk.feePct}% + slippage ${cfg.risk.slipPct}% por lado · desenvolvimento = ${cfg.backtest.devPct}% iniciais`,
+    subtitle: `${days} dias · capital inicial ${CUR} ${cfg.initialCapital} · taxa ${cfg.risk.feePct}% + slippage ${cfg.risk.slipPct}% por lado · desenvolvimento = ${cfg.backtest.devPct}% iniciais`,
     analysis: full.last,
     metricSets: [
       { title: 'Tudo', metrics: full.metrics },
@@ -98,8 +100,8 @@ async function backtest(cfg) {
 }
 
 async function loop({ cfg, broker, mode }) {
-  const statePath = join(DIRS.state, `${mode}.json`);
-  const logPath = join(DIRS.state, `${mode}-decisoes.jsonl`);
+  const statePath = join(DIRS.state, `${mode}-${cfg.symbol}.json`);
+  const logPath = join(DIRS.state, `${mode}-${cfg.symbol}-decisoes.jsonl`);
   const panelPath = join(DIRS.reports, `painel-${mode}.html`);
   const state = readJson(statePath);
   broker.restore(state?.broker);
@@ -151,8 +153,9 @@ async function loop({ cfg, broker, mode }) {
  */
 async function tick(cfg) {
   await syncFilters(cfg);
-  const statePath = join(DIRS.state, 'paper.json');
-  const logPath = join(DIRS.state, 'paper-decisoes.jsonl');
+  // "nuvem" = rodadas agendadas (GitHub Actions); separado do estado da simulação contínua no PC
+  const statePath = join(DIRS.state, `nuvem-${cfg.symbol}.json`);
+  const logPath = join(DIRS.state, `nuvem-${cfg.symbol}-decisoes.jsonl`);
   const state = readJson(statePath);
   const broker = new PaperBroker({ cash: cfg.initialCapital, feePct: cfg.risk.feePct, slipPct: cfg.risk.slipPct });
   broker.restore(state?.broker);
@@ -183,7 +186,7 @@ async function tick(cfg) {
   writeJson(statePath, { broker: broker.toJSON(), engine: engine.toJSON(), lastBar: engine.lastBarTime, last, updatedAt: Date.now() });
   writeFileSync(join(DIRS.reports, 'STATUS.md'), statusMarkdown(last, { trades: broker.trades, equity, initialCapital: cfg.initialCapital, killOn: kill }));
   writeFileSync(join(DIRS.reports, 'painel-paper.html'), htmlReport({ title: 'Painel — simulação', subtitle: `Atualizado ${new Date().toLocaleString('pt-BR')}`, analysis: last, trades: broker.trades }));
-  console.log(`Rodada concluída: ${processed} candle(s) novo(s). Patrimônio fictício US$ ${fmt(equity, 4)}.`);
+  console.log(`Rodada concluída: ${processed} candle(s) novo(s). Patrimônio fictício ${CUR} ${fmt(equity, 4)}.`);
 }
 
 /** Servidor local só para abrir o painel gráfico (web/) no navegador. Não envia ordens. */
@@ -210,6 +213,8 @@ async function dashboard() {
 
 async function main() {
   const cfg = loadConfig(opt('--config'));
+  CUR = cfg.currencySymbol || 'US$';
+  setCurrency(CUR);
   if (cmd === 'dashboard') return dashboard();
   if (cmd === 'backtest') return backtest(cfg);
   if (cmd === 'tick') return tick(cfg);
@@ -233,9 +238,9 @@ async function main() {
     }
     await syncFilters(cfg);
     const client = new BinanceClient({ apiKey: process.env.BINANCE_API_KEY, apiSecret: process.env.BINANCE_API_SECRET, baseUrl: cfg.live.baseUrl });
-    const broker = new LiveBroker({ client, symbol: cfg.symbol, exchange: cfg.exchange, safety: cfg.safety });
+    const broker = new LiveBroker({ client, symbol: cfg.symbol, exchange: cfg.exchange, safety: cfg.safety, quote: cfg.quoteAsset });
     await broker.refreshBalances();
-    console.log(`Conectado em ${cfg.live.baseUrl}. Saldo: ${broker.bal.quote} USDT, ${broker.bal.base} BTC.`);
+    console.log(`Conectado em ${cfg.live.baseUrl}. Saldo: ${broker.bal.quote} ${cfg.quoteAsset}, ${broker.bal.base} BTC.`);
     return loop({ cfg, broker, mode: mainnet ? 'live' : 'testnet' });
   }
 
@@ -249,10 +254,10 @@ async function main() {
   }
 
   if (cmd === 'status') {
-    for (const mode of ['paper', 'testnet', 'live']) {
-      const s = readJson(join(DIRS.state, `${mode}.json`));
+    for (const mode of ['paper', 'nuvem', 'testnet', 'live']) {
+      const s = readJson(join(DIRS.state, `${mode}-${cfg.symbol}.json`));
       if (!s) continue;
-      console.log(terminalPanel(s.last, `PA Bot [${mode}]`));
+      console.log(terminalPanel(s.last, `PA Bot [${mode} · ${cfg.symbol}]`));
       console.log(`Operações registradas: ${s.broker.trades.length} · atualizado ${new Date(s.updatedAt).toLocaleString('pt-BR')}\n`);
     }
     if (existsSync(STOP_FILE)) console.log('⚠ Parada de emergência LIGADA.');

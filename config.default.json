@@ -1,5 +1,7 @@
 {
   "symbol": "BTCUSDT",
+  "quoteAsset": "USDT",
+  "currencySymbol": "US$",
   "intervalMinutes": 15,
   "contextMinutes": [60, 240],
   "initialCapital": 17,

@@ -1,0 +1,16 @@
+{
+  "symbol": "BTCBRL",
+  "quoteAsset": "BRL",
+  "currencySymbol": "R$",
+  "initialCapital": 200,
+  "exchange": {
+    "lotStep": 0.00001,
+    "minQty": 0.00001,
+    "minNotional": 10,
+    "tickSize": 1
+  },
+  "live": {
+    "enabled": false,
+    "baseUrl": "https://api.binance.com"
+  }
+}
