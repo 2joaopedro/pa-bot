@@ -186,8 +186,31 @@ async function tick(cfg) {
   console.log(`Rodada concluída: ${processed} candle(s) novo(s). Patrimônio fictício US$ ${fmt(equity, 4)}.`);
 }
 
+/** Servidor local só para abrir o painel gráfico (web/) no navegador. Não envia ordens. */
+async function dashboard() {
+  const { createServer } = await import('node:http');
+  const { extname, normalize, sep } = await import('node:path');
+  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/markdown; charset=utf-8' };
+  const port = +opt('--port', 8080);
+  createServer((req, res) => {
+    const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (url === '/') {
+      res.writeHead(302, { Location: '/web/' });
+      return res.end();
+    }
+    const file = normalize(join(ROOT, url.endsWith('/') ? url + 'index.html' : url));
+    if (!file.startsWith(ROOT + sep) || !existsSync(file)) {
+      res.writeHead(404);
+      return res.end('não encontrado');
+    }
+    res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.end(readFileSync(file));
+  }).listen(port, '127.0.0.1', () => console.log(`Painel em http://localhost:${port}/web/  (Ctrl+C para parar)`));
+}
+
 async function main() {
   const cfg = loadConfig(opt('--config'));
+  if (cmd === 'dashboard') return dashboard();
   if (cmd === 'backtest') return backtest(cfg);
   if (cmd === 'tick') return tick(cfg);
 

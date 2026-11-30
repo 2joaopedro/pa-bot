@@ -7,10 +7,29 @@ Bot em Node.js (sem dependências, Node 20+). Lê os candles reais da Binance, d
 com uma justificativa em cada candle de 15 min, e executa numa **corretora simulada** (padrão) ou, se você
 ligar explicitamente, na sua conta da Binance.
 
+## Painel técnico (gráfico)
+
+```
+node src/cli.js dashboard        # abre http://localhost:8080/web/
+```
+
+Gráfico no estilo TradingView (fundo preto, candles verde/vermelho), com dados ao vivo da Binance e atualização a
+cada minuto:
+- **Períodos**: Semanal, Diário, 4h, 1h e 15m, analisados ao mesmo tempo.
+- **Desenhos automáticos**: LTA (ciano), LTB (magenta), canais (pontilhado), zonas de suporte (verde) e resistência
+  (vermelho), topos e fundos rotulados (HH/HL/LH/LL). Linhas rompidas ficam tracejadas.
+- **EMA 20** (azul) e **EMA 200** (amarela); **volume** embaixo, colorido pela **agressão real** (taker), não pela cor do candle.
+- **Escala** linear ou logarítmica, **histórico completo** (desde 2017 no semanal/diário), **Ajustar** e duplo clique para ver tudo.
+- Cada elemento pode ser ligado/desligado (a escolha fica salva no navegador).
+- **Painel**: decisão do bot com critérios atendidos/não atendidos, tendência predominante, cenários, contexto por
+  período, estrutura, zonas, médias, volume, padrões e fase de ciclo (hipótese).
+
+Critérios matemáticos de tudo isso: [docs/ANALISE.md](docs/ANALISE.md).
+
 ## Comandos
 
 ```
-npm test                         # 28 testes automatizados
+npm test                         # 42 testes automatizados
 node src/cli.js backtest         # testa 1 ano de histórico e gera reports/backtest.html
 node src/cli.js backtest --days 730
 node src/cli.js paper            # roda ao vivo com dinheiro fictício (US$ 17) e preços reais
@@ -146,7 +165,11 @@ src/risk.js         tamanho da posição e limites diários
 src/engine.js       motor de decisão (BUY/SELL/HOLD/WAIT)
 src/paperBroker.js  corretora simulada
 src/liveBroker.js   Binance Spot real (OCO, divergência, emergência)
-src/binance.js      dados públicos e assinatura das rotas privadas
+src/marketData.js   dados públicos da Binance (Node e navegador)
+src/binance.js      assinatura das rotas privadas (só modo real)
+src/analysis/       estrutura, LTA/LTB, canais, zonas, EMAs, volume, ciclos, multi-período
+web/                painel gráfico (lightweight-charts do TradingView)
+docs/ANALISE.md     critérios matemáticos da análise
 src/backtest.js     backtest, amostras e regimes
 src/metrics.js      métricas
 src/panel.js        painel no terminal e HTML

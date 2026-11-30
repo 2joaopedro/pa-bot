@@ -11,6 +11,8 @@ export function parseKline(k) {
     close: +k[4],
     volume: +k[5],
     closeTime: k[6],
+    // volume comprado por ordens a mercado (agressão compradora real, "taker buy"); o resto é agressão vendedora
+    takerBuyVolume: k[9] != null ? +k[9] : null,
   };
 }
 
@@ -40,6 +42,7 @@ export class Aggregator {
         low: c.low,
         close: c.close,
         volume: c.volume,
+        takerBuyVolume: c.takerBuyVolume ?? null,
         closeTime: bucket + this.ms - 1,
       };
     } else {
@@ -47,6 +50,8 @@ export class Aggregator {
       this.cur.low = Math.min(this.cur.low, c.low);
       this.cur.close = c.close;
       this.cur.volume += c.volume;
+      if (this.cur.takerBuyVolume != null && c.takerBuyVolume != null) this.cur.takerBuyVolume += c.takerBuyVolume;
+      else this.cur.takerBuyVolume = null;
     }
     if (c.closeTime >= this.cur.closeTime) {
       done.push(this.cur);

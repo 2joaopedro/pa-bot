@@ -39,6 +39,42 @@
     "volMult": 1,
     "volLen": 20
   },
+  "analysis": {
+    "timeframes": [
+      { "minutes": 10080, "label": "Semanal", "role": "Contexto histórico e ciclos", "bars": 500, "pivotLen": 2 },
+      { "minutes": 1440, "label": "Diário", "role": "Tendência principal", "bars": 600, "pivotLen": 3 },
+      { "minutes": 240, "label": "4 horas", "role": "Estrutura de mercado", "bars": 600, "pivotLen": 3 },
+      { "minutes": 60, "label": "1 hora", "role": "Suportes e resistências", "bars": 600, "pivotLen": 3 },
+      { "minutes": 15, "label": "15 minutos", "role": "Oportunidades operacionais", "bars": 1500, "pivotLen": 3 }
+    ],
+    "atrLen": 14,
+    "maxPivotsBack": 10,
+    "trendlineTolAtr": 0.25,
+    "trendlineMinBars": 5,
+    "zoneTolAtr": 0.6,
+    "zonePadAtr": 0.15,
+    "zoneLookbackPivots": 40,
+    "maxZones": 3,
+    "channelLateralAtr": 6,
+    "emaFast": 20,
+    "emaSlow": 200,
+    "emaSlopeBars": 5,
+    "emaFlatPct": 0.05,
+    "emaReactAtr": 0.5,
+    "emaCrossLookback": 20,
+    "emaStretchAtr": 3,
+    "volLen": 20,
+    "volHigh": 1.5,
+    "volLow": 0.7,
+    "takerBuyHigh": 0.55,
+    "takerBuyLow": 0.45,
+    "divergenceBars": 5,
+    "cycleRangeBars": 30,
+    "cycleRangeAtr": 8,
+    "cycleVolRatioLow": 0.75,
+    "cycleVolRatioHigh": 1.3,
+    "doubleTolAtr": 0.5
+  },
   "exits": {
     "exitOnBreak": true
   },

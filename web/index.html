@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PA Bot — Painel técnico</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">PA Bot <span>BTC/USDT · Binance Spot</span></div>
+    <nav class="tfs" id="tfs" aria-label="Período gráfico"></nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Escala">
+        <button data-scale="linear">Linear</button><button data-scale="log">Log</button>
+      </div>
+      <button id="btn-history" title="Carregar todo o histórico disponível deste período">Histórico completo</button>
+      <button id="btn-fit" title="Ajustar o zoom a todos os candles">Ajustar</button>
+      <span id="status" class="status">Carregando…</span>
+    </div>
+  </header>
+  <div class="toggles" id="toggles" aria-label="Elementos do gráfico"></div>
+  <main class="layout">
+    <section class="chart-wrap">
+      <div id="chart" class="chart"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <aside class="panel" id="panel"></aside>
+  </main>
+  <footer class="foot">Hipótese experimental inspirada em Price Action. Não é recomendação de investimento. Dados públicos da Binance. Operações reais desligadas.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
