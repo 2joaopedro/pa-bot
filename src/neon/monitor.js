@@ -88,6 +88,7 @@ export class Monitor {
     if (useWebSocket && this.WS) this.connect();
     this.timer = setInterval(() => this.tick().catch((e) => this.log(`Erro na verificação: ${e.message}`)), 30_000);
     this.log(`NEON SNAKE monitorando ${Object.keys(this.feeds).join(', ')} (${useWebSocket && this.WS ? 'WebSocket + REST' : 'REST'}). Execução: só manual.`);
+    this.log(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID ? 'Telegram: ligado (alertas vão para o seu Telegram).' : 'Telegram: desligado (faltam TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID).');
   }
 
   stop() {
