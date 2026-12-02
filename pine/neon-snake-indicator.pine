@@ -19,6 +19,7 @@ showSR      = input.bool(false, "Suportes e resistências", group = grpV, displa
 showTL      = input.bool(false, "LTA / LTB", group = grpV, display = display.none)
 showMarks   = input.bool(true, "Marcas de rompimento/reteste/sinal", group = grpV, display = display.none)
 showPlan    = input.bool(true, "Entrada, stop e alvo", group = grpV, display = display.none)
+showSignals = input.bool(true, "COMPRA e VENDA em todo o histórico", group = grpV, display = display.none)
 showPanel   = input.bool(true, "Painel", group = grpV, display = display.none)
 diasMarcas  = input.int(1, "Marcas só dos últimos N dias", minval = 1, maxval = 30, group = grpV, display = display.none)
 
@@ -201,6 +202,7 @@ evPress = false
 evTarget = false
 evStop = false
 evExpire = false
+evTime = false
 
 if barstate.isconfirmed
     if newOR
@@ -232,14 +234,13 @@ if barstate.isconfirmed
             st := 5
             evStop := true
             status := "STOP ATINGIDO"
-            f_mark("STOP", cBear, false)
         else if high >= pT
             st := 5
             evTarget := true
             status := "ALVO ATINGIDO"
-            f_mark("ALVO", cNeon, false)
         else if not inDay
             st := 5
+            evTime := true
             status := "Fim da sessão: avaliar saída"
     else if (st == 1 or st == 2 or st == 3 or st == 6 or st == 7) and not inValid and not inOR
         st := 9
@@ -298,7 +299,6 @@ if barstate.isconfirmed
                         st := 4
                         evBuy := true
                         status := "POSSÍVEL COMPRA (decisão manual)"
-                        f_mark("POSSÍVEL\nCOMPRA", cBull, true)
                         if showPlan and recent
                             line.new(bar_index, entry, bar_index + 16, entry, color = color.white, width = 2)
                             line.new(bar_index, stop, bar_index + 16, stop, color = cBear, width = 2)
@@ -330,6 +330,12 @@ if barstate.isconfirmed
                     evPress := true
                     status := "PRESSÃO VENDEDORA"
                     f_mark("VENDEDORES", cBear, false)
+
+// ─── Sinais de COMPRA e VENDA (hipotéticos: o NEON não executa nada) em todo o histórico ───
+plotshape(showSignals and evBuy, "Compra", shape.labelup, location.belowbar, cBull, text = "COMPRA", textcolor = color.black, size = size.small, display = display.pane)
+plotshape(showSignals and evTarget, "Venda no alvo", shape.labeldown, location.abovebar, cNeon, text = "VENDA\nalvo", textcolor = color.black, size = size.small, display = display.pane)
+plotshape(showSignals and evStop, "Venda no stop", shape.labeldown, location.abovebar, cBear, text = "VENDA\nstop", textcolor = color.white, size = size.small, display = display.pane)
+plotshape(showSignals and evTime, "Venda no fim do pregão", shape.labeldown, location.abovebar, color.new(#FF9800, 0), text = "VENDA\ntempo", textcolor = color.black, size = size.small, display = display.pane)
 
 // ─── Alertas (o TradingView só dispara alertas em planos que permitem) ───
 alertcondition(evBreakUp, "NEON — Rompimento para cima", "NEON SNAKE: ROMPIMENTO da faixa de NY em {{ticker}} a {{close}}. Decisão e execução são manuais.")
