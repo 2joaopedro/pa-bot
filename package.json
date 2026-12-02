@@ -4,13 +4,20 @@
   "description": "Bot experimental de Price Action (continuação de tendência) para BTC/USDT na Binance Spot. Simulação por padrão.",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
     "backtest": "node src/cli.js backtest",
     "paper": "node src/cli.js paper",
     "status": "node src/cli.js status",
     "kill": "node src/cli.js kill",
-    "live": "node src/cli.js live"
+    "live": "node src/cli.js live",
+    "neon": "node src/neon/cli.js",
+    "neon:monitor": "node src/neon/cli.js monitor",
+    "neon:backtest": "node src/neon/cli.js backtest",
+    "neon:status": "node src/neon/cli.js status",
+    "neon:exercicio": "node src/neon/cli.js exercicio"
   }
 }

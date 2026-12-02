@@ -26,10 +26,10 @@ export function formatAlert(e, { userTz = 'America/Sao_Paulo', nyTz = 'America/N
   if (e.plan && (e.type === ALERT.COMPRA || e.type === ALERT.RISCO)) {
     const p = e.plan;
     L.push(`🎯 Entrada possível: ${f(p.entry)} · Stop Loss: ${f(p.stop)} · Take Profit: ${f(p.target)}`);
-    L.push(`⚖️ R:R após custos: ${p.rr.toFixed(2)}`);
+    L.push(`⚖️ R:R após custos: ${p.rr.toFixed(2).replace(".", ",")}`);
     if (sizing) {
       L.push(sizing.viable
-        ? `📦 Tamanho máximo estimado: ${sizing.qty} (${f(sizing.notional)}) · Risco ${f(sizing.riskMoney)} (${sizing.riskPctOfCapital.toFixed(2)}% do capital) · Custos estimados ${f(sizing.costs)}`
+        ? `📦 Tamanho máximo estimado: ${sizing.qty} (${f(sizing.notional)}) · Risco ${f(sizing.riskMoney)} (${sizing.riskPctOfCapital.toFixed(2).replace(".", ",")}% do capital) · Custos estimados ${f(sizing.costs)}`
         : `📦 Operação NÃO viável com o capital informado: ${sizing.reason}`);
     } else L.push('📦 Informe seu capital (neon capital <valor>) para calcular o tamanho da posição e os custos.');
     L.push(`🚫 Invalidação: ${p.invalidation}`);

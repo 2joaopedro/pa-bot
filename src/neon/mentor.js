@@ -62,7 +62,7 @@ const LESSONS = {
     porque: 'Os compradores defenderam o teto antigo, que agora funcionou como chão.',
     significa: 'A sequência da estratégia ficou completa. É uma POSSIBILIDADE, não uma garantia.',
     conceito: 'Rompimento + reteste + rejeição: o teto quebrado virou chão.',
-    bomRuim: `Bom: o risco está definido (stop) e o alvo paga ${e.plan.rr.toFixed(2)}× o risco depois dos custos. Ruim: pode dar errado e bater no stop.`,
+    bomRuim: `Bom: o risco está definido (stop) e o alvo paga ${e.plan.rr.toFixed(2).replace(".", ",")}× o risco depois dos custos. Ruim: pode dar errado e bater no stop.`,
     proximo: 'Se você decidir entrar: entrar manualmente, colocar o stop na hora e registrar no diário.',
     invalida: e.plan.invalidation,
     decisao: 'Pela estratégia, a compra pode ser AVALIADA. A decisão e a execução são só suas.',

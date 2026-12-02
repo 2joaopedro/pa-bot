@@ -1,5 +1,7 @@
 # PA Bot — Price Action (continuação de tendência) para BTC/USDT na Binance Spot
 
+> **NEON SNAKE AI** (copiloto de alertas, sem execução de ordens): veja [docs/NEON-SNAKE.md](docs/NEON-SNAKE.md) e os [resultados reais do backtest](docs/RESULTADOS-NEON.md).
+
 > **Hipótese experimental**, inspirada em fundamentos de Price Action. Não é recomendação de investimento,
 > não é cópia do método de nenhum professor e não há garantia de lucro.
 

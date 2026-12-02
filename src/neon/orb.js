@@ -108,7 +108,7 @@ export class OrbDay {
   }
 
   ev(type, c, text, extra = {}) {
-    return { type, symbol: this.symbol, strategy: 'NY Opening Range Breakout', tf: '15m', time: c.closeTime, candleOpen: c.openTime, price: c.close, state: this.state, text, orh: this.orh, orl: this.orl, pdh: this.pd?.high, pdl: this.pd?.low, validUntil: this.session.validUntil, ...extra };
+    return { type, symbol: this.symbol, strategy: 'NY Opening Range Breakout', tf: '15m', time: c.closeTime + 1, candleOpen: c.openTime, price: c.close, state: this.state, text, orh: this.orh, orl: this.orl, pdh: this.pd?.high, pdl: this.pd?.low, validUntil: this.session.validUntil, ...extra };
   }
 
   step(c, ctx) {
