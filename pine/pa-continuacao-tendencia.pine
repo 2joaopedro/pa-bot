@@ -1,0 +1,266 @@
+//@version=5
+// Price Action — Continuação de Tendência (BTC/USDT 15m) — HIPÓTESE EXPERIMENTAL
+// Inspirado em fundamentos de Price Action. Não é recomendação de investimento
+// nem reprodução do método pessoal de nenhum professor. Só simula: não envia ordens.
+strategy("PA Continuação de Tendência (experimental)", shorttitle="PA Trend", overlay=true, initial_capital=17, currency=currency.USDT, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.1, slippage=100, pyramiding=0, calc_on_every_tick=false, process_orders_on_close=false, max_labels_count=300)
+
+// ───────── Gerenciamento de risco ─────────
+gR = "Gerenciamento de risco"
+riskPct       = input.float(0.5,  "Risco máximo por operação (% do capital)", minval=0.05, maxval=2, step=0.05, group=gR)
+rrTarget      = input.float(2.0,  "Alvo em múltiplos do risco (R)", minval=1, step=0.25, group=gR)
+minNetRR      = input.float(1.5,  "R:R mínimo depois dos custos", minval=0.5, step=0.1, group=gR)
+maxDayLossPct = input.float(1.5,  "Limite de perda diária (%)", minval=0.1, step=0.1, group=gR)
+maxTradesDay  = input.int(3,      "Máximo de entradas por dia", minval=1, group=gR)
+maxConsecLoss = input.int(2,      "Parar no dia após N perdas seguidas", minval=1, group=gR)
+maxStopPct    = input.float(2.0,  "Distância máxima do stop (%)", minval=0.1, step=0.1, group=gR)
+feePct        = input.float(0.1,  "Taxa por lado (%) usada no cálculo", minval=0, step=0.01, group=gR)
+slipPct       = input.float(0.02, "Spread + slippage estimado por lado (%)", minval=0, step=0.01, group=gR)
+lotStep       = input.float(0.00001, "Passo / quantidade mínima (BTC)", minval=0.00000001, group=gR)
+minNotional   = input.float(5.0,  "Valor mínimo por ordem (USDT)", minval=0, group=gR)
+exitOnBreak   = input.bool(true,  "Encerrar se fechar abaixo do fundo que sustentava a entrada", group=gR)
+killSwitch    = input.bool(false, "PARADA DE EMERGÊNCIA (sem novas entradas, encerra posição)", group=gR)
+
+// ───────── Estrutura e Price Action ─────────
+gS = "Estrutura e Price Action"
+pivLen     = input.int(3,      "Força do pivô (candles de cada lado)", minval=1, group=gS)
+atrLen     = input.int(14,     "ATR (régua de volatilidade)", minval=2, group=gS)
+pbLen      = input.int(12,     "Janela do pullback (candles)", minval=3, group=gS)
+pbMinAtr   = input.float(1.0,  "Correção mínima a partir do topo recente (ATR)", minval=0.1, step=0.1, group=gS)
+supTolAtr  = input.float(0.5,  "Proximidade máxima do suporte (ATR)", minval=0, step=0.1, group=gS)
+stopLook   = input.int(5,      "Stop abaixo do menor fundo dos últimos N candles", minval=1, group=gS)
+stopBufAtr = input.float(0.2,  "Margem do stop abaixo do fundo (ATR)", minval=0, step=0.05, group=gS)
+minRoomR   = input.float(2.0,  "Espaço mínimo até a resistência (R)", minval=0, step=0.25, group=gS)
+hamWick    = input.float(2.0,  "Martelo: pavio inferior ≥ X × corpo", minval=1, step=0.1, group=gS)
+hamClose   = input.float(0.6,  "Martelo: fechamento na parte de cima (0–1 do range)", minval=0.5, maxval=1, step=0.05, group=gS)
+harMax     = input.float(0.5,  "Harami: corpo ≤ X × corpo anterior", minval=0.1, maxval=1, step=0.05, group=gS)
+useVol     = input.bool(false, "Exigir volume acima da média (complementar)", group=gS)
+volMult    = input.float(1.0,  "Volume ≥ X × média de 20 candles", minval=0.1, step=0.1, group=gS)
+
+// ───────── Contexto ─────────
+gC = "Contexto (tempos gráficos maiores)"
+tf1 = input.timeframe("60",  "Contexto 1", group=gC)
+tf2 = input.timeframe("240", "Contexto 2", group=gC)
+
+// ───────── Backtest ─────────
+gV = "Backtest e exibição"
+sample       = input.string("Tudo", "Amostra", options=["Tudo", "Desenvolvimento", "Validação"], group=gV)
+splitPct     = input.int(70, "% inicial do histórico = desenvolvimento", minval=10, maxval=90, group=gV)
+showPanel    = input.bool(true, "Mostrar painel", group=gV)
+showPatterns = input.bool(true, "Marcar padrões de candle", group=gV)
+
+// ═════════ Estrutura: topos e fundos (pivôs confirmados, sem olhar o futuro) ═════════
+// Código: 1 alta | -1 baixa | 0 lateral | 2 possível reversão | 9 indefinido
+f_struct(len) =>
+    var float lastH = na
+    var float prevH = na
+    var float lastL = na
+    var float prevL = na
+    ph = ta.pivothigh(high, len, len)
+    pl = ta.pivotlow(low, len, len)
+    if not na(ph)
+        prevH := lastH
+        lastH := ph
+    if not na(pl)
+        prevL := lastL
+        lastL := pl
+    int st = 9
+    if not (na(prevH) or na(prevL))
+        if lastH > prevH and lastL > prevL
+            st := close < lastL ? 2 : 1
+        else if lastH < prevH and lastL < prevL
+            st := close > lastH ? 2 : -1
+        else
+            st := 0
+    [st, lastH, prevH, lastL, prevL]
+
+f_label(s) =>
+    s == 1 ? "Tendência de alta" : s == -1 ? "Tendência de baixa" : s == 0 ? "Lateralização" : s == 2 ? "Possível reversão" : "Indefinido"
+
+f_fmt(x) =>
+    na(x) ? "—" : str.tostring(x, "#,##0.00")
+
+f_ck(b) =>
+    b ? "✔" : "✘"
+
+[st15, lastH, prevH, lastL, prevL] = f_struct(pivLen)
+
+// Contexto de tempos maiores: só o último candle FECHADO ([1] + lookahead_on = sem repintura)
+ctx1 = request.security(syminfo.tickerid, tf1, st15[1], lookahead=barmerge.lookahead_on)
+ctx2 = request.security(syminfo.tickerid, tf2, st15[1], lookahead=barmerge.lookahead_on)
+
+// ═════════ Anatomia do candle ═════════
+atr   = ta.atr(atrLen)
+body  = math.abs(close - open)
+rng   = high - low
+loW   = math.min(open, close) - low
+pBody = math.abs(close[1] - open[1])
+
+isHammer = rng > 0 and loW >= hamWick * math.max(body, rng * 0.05) and (close - low) / rng >= hamClose
+isEngulf = close > open and close[1] < open[1] and close >= open[1] and open <= close[1] and body > pBody
+isHarami = close > open and close[1] < open[1] and open >= close[1] and close <= open[1] and body <= harMax * pBody
+pattern  = isEngulf ? "Engolfo de alta" : isHammer ? "Martelo" : isHarami ? "Harami de alta" : "Nenhum"
+volAvg   = ta.sma(volume, 20)
+volOK    = not useVol or volume >= volMult * volAvg
+
+// ═════════ Suporte e resistência ═════════
+// Suporte: topo anterior já rompido (troca de papel) se estiver entre o último fundo e o preço; senão, o último fundo.
+support    = not na(prevH) and not na(lastL) and prevH < close and prevH > lastL ? prevH : lastL
+resistance = not na(lastH) and lastH > close ? lastH : na
+
+// ═════════ Plano da operação (calculado antes de entrar) ═════════
+entryEst   = close
+stopP      = ta.lowest(low, stopLook) - stopBufAtr * atr
+riskU      = entryEst - stopP
+tpP        = entryEst + rrTarget * riskU
+costPct    = 2 * (feePct + slipPct) / 100
+eq         = strategy.equity
+riskAmt    = eq * riskPct / 100
+qtyRisk    = riskU > 0 ? riskAmt / (riskU + entryEst * costPct) : 0.0
+qtyCash    = eq * 0.98 / entryEst
+qty        = math.floor(math.min(qtyRisk, qtyCash) / lotStep) * lotStep
+notional   = qty * entryEst
+costs      = notional * costPct
+riskFin    = qty * riskU + costs
+retFin     = qty * (tpP - entryEst) - costs
+netRR      = riskFin > 0 ? retFin / riskFin : 0.0
+
+// ═════════ Condições do setup de compra ═════════
+recentHigh = ta.highest(high, pbLen)
+c1 = ctx1 == 1 and ctx2 == 1
+c2 = st15 == 1
+c3 = recentHigh - low >= pbMinAtr * atr and close < recentHigh
+c4 = not na(lastL) and ta.lowest(low, pbLen) >= lastL
+c5 = not na(support) and low - support <= supTolAtr * atr and close > support
+c6 = (isEngulf or isHammer or isHarami) and volOK
+c7 = riskU > 0 and riskU / entryEst * 100 <= maxStopPct
+c8 = na(resistance) or resistance - entryEst >= minRoomR * riskU
+c9 = qty >= lotStep and notional >= minNotional
+c10 = netRR >= minNetRR
+
+// ═════════ Limites diários ═════════
+var float dayEq  = strategy.initial_capital
+var int tradesDay  = 0
+var int lossStreak = 0
+var int seenClosed = 0
+if ta.change(time("D")) != 0
+    dayEq := strategy.equity
+    tradesDay := 0
+    lossStreak := 0
+if strategy.closedtrades > seenClosed
+    for i = seenClosed to strategy.closedtrades - 1
+        lossStreak := strategy.closedtrades.profit(i) < 0 ? lossStreak + 1 : 0
+    seenClosed := strategy.closedtrades
+dayPnLPct = (strategy.equity - dayEq) / dayEq * 100
+r1 = tradesDay < maxTradesDay
+r2 = lossStreak < maxConsecLoss
+r3 = dayPnLPct > -maxDayLossPct
+
+splitBar = last_bar_index * splitPct / 100
+inSample = sample == "Tudo" ? true : sample == "Desenvolvimento" ? bar_index < splitBar : bar_index >= splitBar
+
+// ═════════ Motivo da decisão (primeira condição não atendida) ═════════
+string reason = "Todas as condições atendidas"
+if not inSample
+    reason := "Fora da amostra selecionada"
+else if killSwitch
+    reason := "Parada de emergência ativada"
+else if not r3
+    reason := "Limite de perda diária atingido"
+else if not r2
+    reason := "Perdas seguidas no dia — pausado até amanhã"
+else if not r1
+    reason := "Máximo de entradas do dia atingido"
+else if not c1
+    reason := "Contexto 1h/4h não está em alta"
+else if not c2
+    reason := "15m sem topos e fundos ascendentes"
+else if not c3
+    reason := "Sem correção relevante (pullback)"
+else if not c4
+    reason := "Correção rompeu o último fundo — estrutura comprometida"
+else if not c5
+    reason := "Preço longe de um suporte relevante"
+else if not c6
+    reason := "Sem candle fechado de retomada compradora"
+else if not c7
+    reason := "Stop técnico inválido ou distante demais"
+else if not c8
+    reason := "Pouco espaço até a próxima resistência"
+else if not c9
+    reason := "Capital insuficiente para a quantidade mínima da corretora"
+else if not c10
+    reason := "R:R depois dos custos abaixo do mínimo"
+
+allOK = reason == "Todas as condições atendidas" and barstate.isconfirmed
+
+// ═════════ Decisão: BUY / SELL / HOLD / WAIT ═════════
+var float pEntry = na
+var float pStop  = na
+var float pTp    = na
+var float pInval = na
+flat = strategy.position_size == 0
+string decision = "WAIT"
+
+if not flat
+    decision := "HOLD"
+    if killSwitch
+        strategy.close("BUY", comment="SELL emergência")
+        decision := "SELL"
+    else if exitOnBreak and close < pInval
+        strategy.close("BUY", comment="SELL invalidação")
+        decision := "SELL"
+else if allOK
+    strategy.entry("BUY", strategy.long, qty=qty, comment="BUY")
+    strategy.exit("Saída", "BUY", stop=stopP, limit=tpP, comment_loss="SELL stop", comment_profit="SELL alvo")
+    pEntry := entryEst
+    pStop  := stopP
+    pTp    := tpP
+    pInval := lastL
+    tradesDay += 1
+    decision := "BUY"
+    label.new(bar_index, low, "BUY · " + pattern + "\nStop " + f_fmt(stopP) + " · Alvo " + f_fmt(tpP) + "\nRisco US$ " + str.tostring(riskFin, "#.###") + " · R:R líq. " + str.tostring(netRR, "#.##"), style=label.style_label_up, color=color.new(color.green, 20), textcolor=color.white, size=size.small)
+
+if flat and strategy.position_size[1] > 0
+    decision := "SELL"
+
+// ═════════ Desenho ═════════
+plot(support, "Suporte", color.new(color.green, 30), 1, plot.style_linebr)
+plot(resistance, "Resistência", color.new(color.red, 30), 1, plot.style_linebr)
+plot(flat ? na : pStop, "Stop", color.red, 2, plot.style_linebr)
+plot(flat ? na : pTp, "Alvo", color.lime, 2, plot.style_linebr)
+plotshape(showPatterns and isHammer, "Martelo", shape.triangleup, location.belowbar, color.new(color.aqua, 40), size=size.tiny)
+plotshape(showPatterns and isEngulf, "Engolfo de alta", shape.triangleup, location.belowbar, color.new(color.teal, 20), size=size.tiny)
+plotshape(showPatterns and isHarami, "Harami de alta", shape.circle, location.belowbar, color.new(color.yellow, 40), size=size.tiny)
+
+// ═════════ Painel ═════════
+var table tb = table.new(position.top_right, 2, 22, bgcolor=color.new(color.black, 15), border_width=1, border_color=color.new(color.gray, 70))
+f_row(r, k, v, c) =>
+    table.cell(tb, 0, r, k, text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(tb, 1, r, v, text_color=c, text_size=size.small, text_halign=text.align_left)
+f_cond(r, k, b) =>
+    f_row(r, k, f_ck(b), b ? color.lime : color.red)
+
+if showPanel and barstate.islast
+    dc = decision == "BUY" ? color.lime : decision == "SELL" ? color.orange : decision == "HOLD" ? color.aqua : color.yellow
+    f_row(0, "Decisão", decision, dc)
+    f_row(1, "Motivo", reason, color.white)
+    f_row(2, "Mercado 15m", f_label(st15), color.white)
+    f_row(3, "Contexto " + tf1, f_label(ctx1), color.white)
+    f_row(4, "Contexto " + tf2, f_label(ctx2), color.white)
+    f_row(5, "Suporte / Resistência", f_fmt(support) + " / " + f_fmt(resistance), color.white)
+    f_row(6, "Padrão no último candle", pattern, color.white)
+    f_cond(7, "Contexto 1h e 4h em alta", c1)
+    f_cond(8, "Topos e fundos ascendentes (15m)", c2)
+    f_cond(9, "Correção (pullback)", c3)
+    f_cond(10, "Estrutura de alta preservada", c4)
+    f_cond(11, "Perto do suporte", c5)
+    f_cond(12, "Candle de retomada" + (useVol ? " + volume" : ""), c6)
+    f_cond(13, "Stop técnico aceitável", c7)
+    f_cond(14, "Espaço até a resistência", c8)
+    f_cond(15, "Capital e quantidade mínima", c9)
+    f_cond(16, "R:R depois dos custos (" + str.tostring(netRR, "#.##") + ")", c10)
+    f_row(17, "Plano: entrada / stop / alvo", f_fmt(entryEst) + " / " + f_fmt(stopP) + " / " + f_fmt(tpP), color.white)
+    f_row(18, "Qtd / risco / retorno / custos", str.tostring(qty, "#.#####") + " BTC / US$ " + str.tostring(riskFin, "#.###") + " / US$ " + str.tostring(retFin, "#.###") + " / US$ " + str.tostring(costs, "#.###"), color.white)
+    f_row(19, "Hoje: entradas / perdas seguidas / P&L", str.tostring(tradesDay) + " / " + str.tostring(lossStreak) + " / " + str.tostring(dayPnLPct, "#.##") + "%", color.white)
+    f_row(20, "Posição", flat ? "Nenhuma" : "Comprado · stop " + f_fmt(pStop) + " · alvo " + f_fmt(pTp), color.white)
+    f_row(21, "Aviso", "Hipótese experimental — só simulação", color.gray)
