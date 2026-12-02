@@ -5,6 +5,54 @@
   "intervalMinutes": 15,
   "contextMinutes": [60, 240],
   "initialCapital": 17,
+  "neon": {
+    "symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT"],
+    "activeSymbols": ["BTCUSDT"],
+    "userTimeZone": "America/Sao_Paulo",
+    "strategies": { "nyorb": true, "pivotPullback": false },
+    "orb": {
+      "sessionTimeZone": "America/New_York",
+      "sessionOpen": "09:30",
+      "sessionClose": "16:00",
+      "rangeMinutes": 15,
+      "onlyNyseTradingDays": true,
+      "previousDay": "utc",
+      "validityMinutes": 180,
+      "atrLen": 14,
+      "breakoutBufferAtr": 0.05,
+      "retestTolAtr": 0.25,
+      "failAtr": 0.25,
+      "rejectionWickRatio": 0.4,
+      "stopBufferAtr": 0.1,
+      "attentionAtr": 0.3,
+      "minNetRR": 2,
+      "htfFilter": "block-if-daily-and-4h-down",
+      "timeExit": "16:00"
+    },
+    "shield": {
+      "riskPct": 0.5,
+      "maxDayLossPct": 1.5,
+      "maxWeekLossPct": 3,
+      "maxTradesDay": 3,
+      "maxConsecLoss": 2,
+      "maxOpenPositions": 1,
+      "feePct": 0.1,
+      "slipPct": 0.02,
+      "spreadPct": 0.01
+    },
+    "monitor": {
+      "wsUrl": "wss://data-stream.binance.vision/ws",
+      "staleAfterMinutes": 35,
+      "heartbeatSeconds": 90,
+      "htfRefreshMinutes": 15
+    },
+    "backtest": { "days": 365, "capital": 1000, "devPct": 70 },
+    "nyseHolidays": [
+      "2025-01-01", "2025-01-09", "2025-01-20", "2025-02-17", "2025-04-18", "2025-05-26", "2025-06-19", "2025-07-04", "2025-09-01", "2025-11-27", "2025-12-25",
+      "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
+      "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"
+    ]
+  },
   "risk": {
     "riskPct": 0.5,
     "rrTarget": 2,

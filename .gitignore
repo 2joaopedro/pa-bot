@@ -8,3 +8,8 @@ STOP
 state/paper-*
 state/testnet-*
 state/live-*
+reports/painel-paper-*
+reports/painel-testnet-*
+reports/painel-live-*
+# Neon Snake: estado, diário e alertas locais
+state/neon/

@@ -1,0 +1,366 @@
+//@version=6
+// NEON SNAKE — PRICE ACTION INTELLIGENCE (experimental)
+// Copiloto visual: NÃO executa ordens. A inteligência analisa, o conhecimento evolui, o humano decide.
+// Use no gráfico de 15 minutos de BINANCE:BTCUSDT (ou ETH/SOL/XRP/BNB USDT).
+// Estratégia: NY Opening Range Breakout — faixa 09:30–09:45 America/New_York (horário de verão automático),
+// rompimento por fechamento, reteste, rejeição, plano com alvo na máxima do dia anterior (PDH) e R:R após custos.
+// Limitação: o Pine não conhece os feriados da NYSE; nesses dias a faixa aparece mesmo assim (o monitor Node os ignora).
+indicator("NEON SNAKE — PRICE ACTION INTELLIGENCE", "NEON SNAKE", overlay = true, max_labels_count = 300, max_lines_count = 300, max_boxes_count = 100)
+
+// ─── Entradas ───────────────────────────────────────────────────────
+grpV = "Visual"
+showBg      = input.bool(true, "Fundo preto", group = grpV)
+showCandles = input.bool(true, "Velas verde/vermelho", group = grpV)
+showEma     = input.bool(true, "EMA 20 (azul) e EMA 200 (amarela)", group = grpV)
+showPD      = input.bool(true, "Máxima/mínima do dia anterior (PDH/PDL)", group = grpV)
+showOR      = input.bool(true, "Faixa de abertura de NY", group = grpV)
+showPiv     = input.bool(true, "Topos e fundos (pivôs)", group = grpV)
+showSR      = input.bool(true, "Suportes e resistências", group = grpV)
+showTL      = input.bool(true, "LTA / LTB", group = grpV)
+showMarks   = input.bool(true, "Marcas de rompimento/reteste/sinal", group = grpV)
+showPlan    = input.bool(true, "Entrada, stop e alvo", group = grpV)
+showPanel   = input.bool(true, "Painel", group = grpV)
+
+grpS = "Estratégia de NY (múltiplos do ATR 14)"
+orSess     = input.session("0930-0945", "Faixa de abertura (horário de NY)", group = grpS)
+validSess  = input.session("0945-1245", "Janela de validade (3h)", group = grpS)
+dayClose   = input.session("0930-1600", "Sessão de NY", group = grpS)
+bufAtr     = input.float(0.05, "Folga do rompimento", step = 0.01, group = grpS)
+retAtr     = input.float(0.25, "Tolerância do reteste", step = 0.05, group = grpS)
+failAtr    = input.float(0.25, "Falha (volta para dentro)", step = 0.05, group = grpS)
+wickRatio  = input.float(0.40, "Pavio de rejeição mínimo (fração do candle)", step = 0.05, group = grpS)
+stopAtr    = input.float(0.10, "Folga do stop abaixo do reteste", step = 0.05, group = grpS)
+minRR      = input.float(2.0, "R:R mínimo após custos", step = 0.1, group = grpS)
+htfBlock   = input.bool(true, "Bloquear compra com diário e 4h em baixa", group = grpS)
+
+grpC = "Custos (%)"
+feePct  = input.float(0.10, "Taxa por lado", step = 0.01, group = grpC)
+slipPct = input.float(0.02, "Slippage por lado", step = 0.01, group = grpC)
+sprPct  = input.float(0.01, "Spread", step = 0.01, group = grpC)
+pivLen  = input.int(5, "Força do pivô (candles de cada lado)", minval = 2, group = "Estrutura")
+
+TZ = "America/New_York"
+cBull = color.new(#00E676, 0)
+cBear = color.new(#FF1744, 0)
+cNeon = color.new(#00FFC8, 0)
+
+// ─── Visual básico ──────────────────────────────────────────────────
+bgcolor(showBg ? color.new(#000000, 0) : na)
+barcolor(showCandles ? (close >= open ? cBull : cBear) : na)
+ema20  = ta.ema(close, 20)
+ema200 = ta.ema(close, 200)
+plot(showEma ? ema20 : na, "EMA 20", color.new(#2196F3, 0), 2)
+plot(showEma ? ema200 : na, "EMA 200", color.new(#FFD600, 0), 2)
+atr = ta.atr(14)
+
+// ─── Tendência por estrutura (topos e fundos), só com candles FECHADOS do tempo maior ───
+f_trend() =>
+    var float h1 = na
+    var float h2 = na
+    var float l1 = na
+    var float l2 = na
+    ph = ta.pivothigh(high, 3, 3)
+    pl = ta.pivotlow(low, 3, 3)
+    if not na(ph)
+        h2 := h1
+        h1 := ph
+    if not na(pl)
+        l2 := l1
+        l1 := pl
+    int t = 0
+    if h1 > h2 and l1 > l2
+        t := 1
+    else if h1 < h2 and l1 < l2
+        t := -1
+    t
+
+f_trendPrev() =>
+    t = f_trend()
+    t[1]
+
+wTrend = request.security(syminfo.tickerid, "W", f_trendPrev(), lookahead = barmerge.lookahead_on)
+dTrend = request.security(syminfo.tickerid, "D", f_trendPrev(), lookahead = barmerge.lookahead_on)
+h4Trend = request.security(syminfo.tickerid, "240", f_trendPrev(), lookahead = barmerge.lookahead_on)
+h1Trend = request.security(syminfo.tickerid, "60", f_trendPrev(), lookahead = barmerge.lookahead_on)
+mTrend = f_trend()
+f_txt(t) => t == 1 ? "Alta" : t == -1 ? "Baixa" : "Lateral/indefinida"
+f_col(t) => t == 1 ? cBull : t == -1 ? cBear : color.gray
+
+// ─── Máxima e mínima do dia anterior (dia já fechado: sem repintura) ───
+pdh = request.security(syminfo.tickerid, "D", high[1], lookahead = barmerge.lookahead_on)
+pdl = request.security(syminfo.tickerid, "D", low[1], lookahead = barmerge.lookahead_on)
+plot(showPD ? pdh : na, "PDH", color.new(#E040FB, 0), 1, plot.style_stepline)
+plot(showPD ? pdl : na, "PDL", color.new(#E040FB, 40), 1, plot.style_stepline)
+
+// ─── Pivôs, suportes/resistências e LTA/LTB ─────────────────────────
+ph = ta.pivothigh(high, pivLen, pivLen)
+pl = ta.pivotlow(low, pivLen, pivLen)
+plotshape(showPiv and not na(ph), "Topo", shape.triangledown, location.abovebar, cBear, offset = -pivLen, size = size.tiny)
+plotshape(showPiv and not na(pl), "Fundo", shape.triangleup, location.belowbar, cBull, offset = -pivLen, size = size.tiny)
+
+var array<line> srLines = array.new<line>()
+f_sr(float lvl, color c) =>
+    if showSR
+        array.push(srLines, line.new(bar_index - pivLen, lvl, bar_index, lvl, extend = extend.right, color = color.new(c, 55), style = line.style_dotted))
+        if array.size(srLines) > 6
+            line.delete(array.shift(srLines))
+if not na(ph)
+    f_sr(ph, cBear)
+if not na(pl)
+    f_sr(pl, cBull)
+
+var float ph1 = na
+var int phx1 = na
+var float ph2 = na
+var int phx2 = na
+var float pl1 = na
+var int plx1 = na
+var float pl2 = na
+var int plx2 = na
+var line lta = na
+var line ltb = na
+if not na(ph)
+    ph2 := ph1
+    phx2 := phx1
+    ph1 := ph
+    phx1 := bar_index - pivLen
+    if showTL and ph1 < ph2
+        line.delete(ltb)
+        ltb := line.new(phx2, ph2, phx1, ph1, extend = extend.right, color = cBear, width = 2)
+if not na(pl)
+    pl2 := pl1
+    plx2 := plx1
+    pl1 := pl
+    plx1 := bar_index - pivLen
+    if showTL and pl1 > pl2
+        line.delete(lta)
+        lta := line.new(plx2, pl2, plx1, pl1, extend = extend.right, color = cBull, width = 2)
+
+// ─── Padrões de rejeição em candle fechado ──────────────────────────
+rng = high - low
+body = math.abs(close - open)
+lowerW = math.min(open, close) - low
+upperW = high - math.max(open, close)
+f_bullRej(float lvl) =>
+    string r = na
+    if close > lvl and close > open and rng > 0
+        if close[1] < open[1] and close >= open[1] and open <= close[1]
+            r := "Engolfo de alta"
+        else if lowerW >= 2 * math.max(body, rng * 0.05) and (close - low) / rng >= 0.6
+            r := "Martelo"
+        else if lowerW / rng >= wickRatio
+            r := "Pavio de rejeição inferior"
+    r
+f_bearRej(float lvl) =>
+    string r = na
+    if close < lvl and close < open and rng > 0
+        if close[1] > open[1] and close <= open[1] and open >= close[1]
+            r := "Engolfo de baixa"
+        else if upperW >= 2 * math.max(body, rng * 0.05) and (high - close) / rng >= 0.6
+            r := "Estrela cadente"
+        else if upperW / rng >= wickRatio
+            r := "Pavio de rejeição superior"
+    r
+
+// ─── Máquina de estados (igual ao monitor Node) ─────────────────────
+// 0 aguardando · -1 marcando faixa · 1 faixa marcada · 2 rompeu alta · 3 reteste alta · 4 sinal de compra
+// 5 encerrado · 6 rompeu baixa · 7 reteste baixa · 8 bloqueado · 9 expirado
+inOR = not na(time(timeframe.period, orSess + ":23456", TZ))
+inValid = not na(time(timeframe.period, validSess + ":23456", TZ))
+inDay = not na(time(timeframe.period, dayClose + ":23456", TZ))
+newOR = inOR and not inOR[1]
+
+var int st = 0
+var float orh = na
+var float orl = na
+var float retLow = na
+var float sesHigh = na
+var int rearms = 0
+var float pE = na
+var float pS = na
+var float pT = na
+var float pRR = na
+var string lastPat = "—"
+var string status = "Aguardando a abertura de NY"
+var box orBox = na
+costPct = 2 * (feePct + slipPct + sprPct / 2) / 100
+
+f_mark(string txt, color c, bool up) =>
+    if showMarks
+        label.new(bar_index, up ? low : high, txt, color = c, textcolor = color.black, style = up ? label.style_label_up : label.style_label_down, size = size.small)
+
+evBreakUp = false
+evBreakDn = false
+evRetest = false
+evBuy = false
+evBlock = false
+evInvalid = false
+evPress = false
+evTarget = false
+evStop = false
+evExpire = false
+
+if barstate.isconfirmed
+    if newOR
+        st := -1
+        orh := high
+        orl := low
+        sesHigh := high
+        rearms := 0
+        pE := na
+        pS := na
+        pT := na
+        if showOR
+            orBox := box.new(bar_index, high, bar_index, low, border_color = cNeon, bgcolor = color.new(cNeon, 88))
+    else if inOR and st == -1
+        orh := math.max(orh, high)
+        orl := math.min(orl, low)
+        box.set_top(orBox, orh)
+        box.set_bottom(orBox, orl)
+        box.set_right(orBox, bar_index)
+    if st == -1 and not inOR
+        st := 1
+        status := "Faixa marcada"
+        box.set_right(orBox, bar_index + 12)
+    if st != 0
+        sesHigh := math.max(sesHigh, high)
+
+    if st == 4
+        if low <= pS
+            st := 5
+            evStop := true
+            status := "STOP ATINGIDO"
+            f_mark("STOP", cBear, false)
+        else if high >= pT
+            st := 5
+            evTarget := true
+            status := "ALVO ATINGIDO"
+            f_mark("ALVO", cNeon, false)
+        else if not inDay
+            st := 5
+            status := "Fim da sessão: avaliar saída"
+    else if (st == 1 or st == 2 or st == 3 or st == 6 or st == 7) and not inValid and not inOR
+        st := 9
+        evExpire := true
+        status := "AGUARDAR (janela de 3h terminou)"
+    else if st == 1
+        if close > orh + bufAtr * atr
+            st := 2
+            evBreakUp := true
+            status := "ROMPIMENTO para cima"
+            f_mark("ROMPEU", cNeon, true)
+        else if close < orl - bufAtr * atr
+            st := 6
+            evBreakDn := true
+            status := "ROMPIMENTO para baixo"
+            f_mark("ROMPEU ↓", cBear, false)
+    else if st == 2 or st == 3
+        if close < orh - failAtr * atr
+            evInvalid := true
+            rearms += 1
+            st := rearms > 2 ? 8 : 1
+            status := "INVALIDADO (falso rompimento)"
+            f_mark("FALSO", color.gray, false)
+        else
+            bool go = true
+            if st == 2
+                if low <= orh + retAtr * atr
+                    st := 3
+                    retLow := low
+                    evRetest := true
+                    status := "RETESTE"
+                    f_mark("RETESTE", color.new(#FFD600, 0), true)
+                else
+                    go := false
+            else
+                retLow := math.min(retLow, low)
+            if go
+                pat = f_bullRej(orh)
+                if not na(pat)
+                    lastPat := pat
+                    entry = close
+                    stop = retLow - stopAtr * atr
+                    cost = entry * costPct
+                    rr = (pdh - entry - cost) / (entry - stop + cost)
+                    blocked = na(pdh) or pdh <= entry or sesHigh >= pdh or entry <= stop or rr < minRR or (htfBlock and dTrend == -1 and h4Trend == -1)
+                    pE := entry
+                    pS := stop
+                    pT := pdh
+                    pRR := rr
+                    if blocked
+                        st := 8
+                        evBlock := true
+                        status := "RISCO ELEVADO (bloqueado)"
+                        f_mark("BLOQUEADO", color.orange, true)
+                    else
+                        st := 4
+                        evBuy := true
+                        status := "POSSÍVEL COMPRA (decisão manual)"
+                        f_mark("POSSÍVEL\nCOMPRA", cBull, true)
+                        if showPlan
+                            line.new(bar_index, entry, bar_index + 16, entry, color = color.white, width = 2)
+                            line.new(bar_index, stop, bar_index + 16, stop, color = cBear, width = 2)
+                            line.new(bar_index, pdh, bar_index + 16, pdh, color = cBull, width = 2)
+                            label.new(bar_index + 16, entry, "Entrada " + str.tostring(entry, format.mintick), style = label.style_label_left, color = color.white, textcolor = color.black, size = size.tiny)
+                            label.new(bar_index + 16, stop, "Stop " + str.tostring(stop, format.mintick), style = label.style_label_left, color = cBear, textcolor = color.white, size = size.tiny)
+                            label.new(bar_index + 16, pdh, "Alvo (PDH) " + str.tostring(pdh, format.mintick), style = label.style_label_left, color = cBull, textcolor = color.black, size = size.tiny)
+    else if st == 6 or st == 7
+        if close > orl + failAtr * atr
+            evInvalid := true
+            rearms += 1
+            st := rearms > 2 ? 8 : 1
+            status := "INVALIDADO (falso rompimento para baixo)"
+            f_mark("FALSO", color.gray, true)
+        else
+            bool go = true
+            if st == 6
+                if high >= orl - retAtr * atr
+                    st := 7
+                    evRetest := true
+                    status := "RETESTE por baixo"
+                else
+                    go := false
+            if go
+                pat = f_bearRej(orl)
+                if not na(pat)
+                    lastPat := pat
+                    st := 5
+                    evPress := true
+                    status := "PRESSÃO VENDEDORA"
+                    f_mark("PRESSÃO\nVENDEDORA", cBear, false)
+
+// ─── Alertas (o TradingView só dispara alertas em planos que permitem) ───
+alertcondition(evBreakUp, "NEON — Rompimento para cima", "NEON SNAKE: ROMPIMENTO da faixa de NY em {{ticker}} a {{close}}. Decisão e execução são manuais.")
+alertcondition(evRetest, "NEON — Reteste", "NEON SNAKE: RETESTE da região rompida em {{ticker}} a {{close}}.")
+alertcondition(evBuy, "NEON — Possível compra", "NEON SNAKE: POSSÍVEL COMPRA (experimental) em {{ticker}} a {{close}}. Decisão e execução são manuais.")
+alertcondition(evBlock, "NEON — Risco elevado", "NEON SNAKE: setup BLOQUEADO em {{ticker}} (alvo, R:R ou contexto).")
+alertcondition(evInvalid, "NEON — Invalidado", "NEON SNAKE: falso rompimento em {{ticker}}. Sinal cancelado.")
+alertcondition(evPress, "NEON — Pressão vendedora", "NEON SNAKE: PRESSÃO VENDEDORA em {{ticker}}. No Spot: proteger ou aguardar.")
+alertcondition(evTarget, "NEON — Alvo atingido", "NEON SNAKE: ALVO ATINGIDO em {{ticker}}.")
+alertcondition(evStop, "NEON — Stop atingido", "NEON SNAKE: STOP ATINGIDO em {{ticker}}.")
+
+// ─── Painel ─────────────────────────────────────────────────────────
+var table panel = table.new(position.top_right, 2, 11, bgcolor = color.new(#000000, 10), border_color = cNeon, border_width = 1, frame_color = cNeon, frame_width = 1)
+if showPanel and barstate.islast
+    table.cell(panel, 0, 0, "NEON SNAKE", text_color = cNeon, text_size = size.small)
+    table.cell(panel, 1, 0, timeframe.period == "15" ? "15m ✔" : "use 15m!", text_color = timeframe.period == "15" ? cNeon : color.orange, text_size = size.small)
+    table.cell(panel, 0, 1, "Semanal", text_color = color.white, text_size = size.small)
+    table.cell(panel, 1, 1, f_txt(wTrend), text_color = f_col(wTrend), text_size = size.small)
+    table.cell(panel, 0, 2, "Diário", text_color = color.white, text_size = size.small)
+    table.cell(panel, 1, 2, f_txt(dTrend), text_color = f_col(dTrend), text_size = size.small)
+    table.cell(panel, 0, 3, "4h", text_color = color.white, text_size = size.small)
+    table.cell(panel, 1, 3, f_txt(h4Trend), text_color = f_col(h4Trend), text_size = size.small)
+    table.cell(panel, 0, 4, "1h", text_color = color.white, text_size = size.small)
+    table.cell(panel, 1, 4, f_txt(h1Trend), text_color = f_col(h1Trend), text_size = size.small)
+    table.cell(panel, 0, 5, "Estrutura 15m", text_color = color.white, text_size = size.small)
+    table.cell(panel, 1, 5, f_txt(mTrend), text_color = f_col(mTrend), text_size = size.small)
+    table.cell(panel, 0, 6, "Preço x EMA200", text_color = color.white, text_size = size.small)
+    table.cell(panel, 1, 6, close > ema200 ? "Acima" : "Abaixo", text_color = close > ema200 ? cBull : cBear, text_size = size.small)
+    table.cell(panel, 0, 7, "Estratégia NY", text_color = color.white, text_size = size.small)
+    table.cell(panel, 1, 7, status, text_color = cNeon, text_size = size.small)
+    table.cell(panel, 0, 8, "Último padrão", text_color = color.white, text_size = size.small)
+    table.cell(panel, 1, 8, lastPat, text_color = color.white, text_size = size.small)
+    table.cell(panel, 0, 9, "R:R após custos", text_color = color.white, text_size = size.small)
+    table.cell(panel, 1, 9, na(pRR) ? "—" : str.tostring(pRR, "#.##"), text_color = na(pRR) ? color.gray : pRR >= minRR ? cBull : cBear, text_size = size.small)
+    table.cell(panel, 0, 10, "Execução", text_color = color.white, text_size = size.small)
+    table.cell(panel, 1, 10, "Somente manual", text_color = color.orange, text_size = size.small)

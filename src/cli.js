@@ -102,7 +102,7 @@ async function backtest(cfg) {
 async function loop({ cfg, broker, mode }) {
   const statePath = join(DIRS.state, `${mode}-${cfg.symbol}.json`);
   const logPath = join(DIRS.state, `${mode}-${cfg.symbol}-decisoes.jsonl`);
-  const panelPath = join(DIRS.reports, `painel-${mode}.html`);
+  const panelPath = join(DIRS.reports, `painel-${mode}-${cfg.symbol}.html`); // local, fora do git
   const state = readJson(statePath);
   broker.restore(state?.broker);
   const engine = new Engine(cfg, broker);
