@@ -11,16 +11,16 @@
       "tradesDay": 0,
       "lossStreak": 0
     },
-    "day": 20790
+    "day": 20791
   },
-  "lastBar": 1796301000000,
+  "lastBar": 1796371200000,
   "last": {
-    "time": 1796301899999,
-    "close": 290237,
+    "time": 1796372099999,
+    "close": 287959,
     "pattern": null,
-    "support": 293054,
-    "resistance": 299469,
-    "volumeRatio": 1.2151869040446266,
+    "support": 292553,
+    "resistance": 300000,
+    "volumeRatio": 1.9227022502731368,
     "gates": [
       {
         "key": "sample",
@@ -116,34 +116,34 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.59)",
-        "ok": true,
+        "label": "R:R depois dos custos (1.41)",
+        "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
     ],
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 290237,
-      "stop": 285813.19254540553,
-      "tp": 299084.61490918894,
-      "invalidation": 293054,
-      "qty": 0.00019,
-      "notional": 55.145030000000006,
-      "costs": 0.13234807200000004,
-      "riskFin": 0.9728714883729492,
-      "retFin": 1.5486987607458982,
-      "netRR": 1.591884210047079,
-      "riskUnit": 4423.807454594469,
+      "entry": 287959,
+      "stop": 285133.1338569911,
+      "tp": 293610.73228601785,
+      "invalidation": 292553,
+      "qty": 0.00028,
+      "notional": 80.62852,
+      "costs": 0.193508448,
+      "riskFin": 0.9847509680424995,
+      "retFin": 1.388976592084999,
+      "netRR": 1.410485124829097,
+      "riskUnit": 2825.866143008927,
       "riskAmt": 1
     },
     "decision": "WAIT",
     "market": {
-      "base": "Tendência de baixa",
+      "base": "Lateralização",
       "context": [
         {
           "minutes": 60,
-          "label": "Lateralização"
+          "label": "Possível reversão"
         },
         {
           "minutes": 240,
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1796302238866
+  "updatedAt": 1796372180052
 }
