@@ -13,14 +13,14 @@
     },
     "day": 20791
   },
-  "lastBar": 1796402700000,
+  "lastBar": 1796427000000,
   "last": {
-    "time": 1796403599999,
-    "close": 287996,
+    "time": 1796427899999,
+    "close": 266123,
     "pattern": null,
-    "support": 289573,
-    "resistance": 295000,
-    "volumeRatio": 0.959531159631448,
+    "support": 271600,
+    "resistance": 280974,
+    "volumeRatio": 0.9642788074915567,
     "gates": [
       {
         "key": "sample",
@@ -99,42 +99,42 @@
       {
         "key": "c7",
         "label": "Stop técnico aceitável",
-        "ok": true,
+        "ok": false,
         "fail": "Stop técnico inválido ou distante demais"
       },
       {
         "key": "c8",
         "label": "Espaço até a resistência",
-        "ok": true,
+        "ok": false,
         "fail": "Pouco espaço até a próxima resistência"
       },
       {
         "key": "c9",
         "label": "Capital e quantidade mínima",
-        "ok": true,
+        "ok": false,
         "fail": "Capital insuficiente para a quantidade mínima da corretora"
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (0.88)",
-        "ok": false,
+        "label": "R:R depois dos custos (1.93)",
+        "ok": true,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
     ],
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 287996,
-      "stop": 286838.53549602703,
-      "tp": 290310.92900794593,
-      "invalidation": 289573,
-      "qty": 0.00054,
-      "notional": 155.51784,
-      "costs": 0.37324281600000003,
-      "riskFin": 0.9982736481454015,
-      "retFin": 0.876818848290803,
-      "netRR": 0.8783351638298397,
-      "riskUnit": 1157.4645039729658,
+      "entry": 266123,
+      "stop": 240693.52887018886,
+      "tp": 316981.9422596223,
+      "invalidation": 271600,
+      "qty": 0.00003,
+      "notional": 7.98369,
+      "costs": 0.019160856000000004,
+      "riskFin": 0.782044989894334,
+      "retFin": 1.506607411788668,
+      "netRR": 1.9264971085515594,
+      "riskUnit": 25429.471129811136,
       "riskAmt": 1
     },
     "decision": "WAIT",
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1796404063112
+  "updatedAt": 1796428621931
 }
