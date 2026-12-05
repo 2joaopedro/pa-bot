@@ -1,18 +1,18 @@
 # PA Bot — painel (simulação)
 
-Atualizado: 04/12/2026, 20:57:01 (horário de Brasília)
+Atualizado: 05/12/2026, 03:58:54 (horário de Brasília)
 
 ## WAIT — Contexto dos tempos maiores não está em alta
 
-Candle de 04/12/2026, 20:44:59 · BTC **266.123,00** · Patrimônio fictício **R$ 200,0000** (+0,0000)
+Candle de 05/12/2026, 03:44:59 · BTC **259.159,00** · Patrimônio fictício **R$ 200,0000** (+0,0000)
 
 | Contexto | Leitura |
 |---|---|
-| 15m | Tendência de baixa |
+| 15m | Tendência de alta |
 | 1h | Lateralização |
 | 4h | Tendência de baixa |
-| Suporte | 271.600,00 |
-| Resistência | 280.974,00 |
+| Suporte | 250.137,00 |
+| Resistência | 262.145,00 |
 | Padrão de candle | nenhum |
 
 ### Condições
@@ -24,19 +24,19 @@ Candle de 04/12/2026, 20:44:59 · BTC **266.123,00** · Patrimônio fictício **
 - ✅ Perdas seguidas no dia
 - ✅ Entradas do dia
 - ❌ Contexto 1h e 4h em alta
-- ❌ Topos e fundos ascendentes (15m)
-- ✅ Correção (pullback)
-- ❌ Estrutura de alta preservada
+- ✅ Topos e fundos ascendentes (15m)
+- ❌ Correção (pullback)
+- ✅ Estrutura de alta preservada
 - ❌ Perto do suporte
 - ❌ Candle de retomada
-- ❌ Stop técnico aceitável
+- ✅ Stop técnico aceitável
 - ❌ Espaço até a resistência
-- ❌ Capital e quantidade mínima
-- ✅ R:R depois dos custos (1.93)
+- ✅ Capital e quantidade mínima
+- ✅ R:R depois dos custos (1.55)
 
 ### Plano (se entrasse agora)
 
-Entrada 266.123,00 · Stop 240.693,53 · Alvo 316.981,94 · 0.00003 BTC · Risco R$ 0,782 · Retorno R$ 1,507 · Custos R$ 0,019
+Entrada 259.159,00 · Stop 255.649,66 · Alvo 266.177,68 · 0.00024 BTC · Risco R$ 0,992 · Retorno R$ 1,535 · Custos R$ 0,149
 
 ### Operações (0)
 
