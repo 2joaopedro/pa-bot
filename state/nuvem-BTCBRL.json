@@ -11,16 +11,16 @@
       "tradesDay": 0,
       "lossStreak": 0
     },
-    "day": 20794
+    "day": 20795
   },
-  "lastBar": 1796643000000,
+  "lastBar": 1796693400000,
   "last": {
-    "time": 1796643899999,
-    "close": 276195,
-    "pattern": null,
-    "support": 273682,
-    "resistance": 283430,
-    "volumeRatio": 1.762146143366123,
+    "time": 1796694299999,
+    "close": 267844,
+    "pattern": "Martelo",
+    "support": 270530,
+    "resistance": 274400,
+    "volumeRatio": 0.358607532675235,
     "gates": [
       {
         "key": "sample",
@@ -81,7 +81,7 @@
       {
         "key": "c4",
         "label": "Estrutura de alta preservada",
-        "ok": true,
+        "ok": false,
         "fail": "Correção rompeu o último fundo — estrutura comprometida"
       },
       {
@@ -93,7 +93,7 @@
       {
         "key": "c6",
         "label": "Candle de retomada",
-        "ok": false,
+        "ok": true,
         "fail": "Sem candle fechado de retomada compradora"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.45)",
+        "label": "R:R depois dos custos (0.97)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,30 +124,30 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 276195,
-      "stop": 273248.66558672773,
-      "tp": 282087.66882654454,
-      "invalidation": 273682,
-      "qty": 0.00027,
-      "notional": 74.57265,
-      "costs": 0.17897436,
-      "riskFin": 0.974484651583513,
-      "retFin": 1.412046223167026,
-      "netRR": 1.449018433356017,
-      "riskUnit": 2946.3344132722705,
+      "entry": 267844,
+      "stop": 266606.6824458768,
+      "tp": 270318.63510824635,
+      "invalidation": 270530,
+      "qty": 0.00053,
+      "notional": 141.95731999999998,
+      "costs": 0.340697568,
+      "riskFin": 0.9964758716852831,
+      "retFin": 0.9708590393705663,
+      "netRR": 0.9742925714082846,
+      "riskUnit": 1237.3175541231758,
       "riskAmt": 1
     },
     "decision": "WAIT",
     "market": {
-      "base": "Lateralização",
+      "base": "Possível reversão",
       "context": [
         {
           "minutes": 60,
-          "label": "Lateralização"
+          "label": "Tendência de baixa"
         },
         {
           "minutes": 240,
-          "label": "Possível reversão"
+          "label": "Lateralização"
         }
       ]
     },
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1796644676145
+  "updatedAt": 1796694321935
 }
