@@ -13,14 +13,14 @@
     },
     "day": 20796
   },
-  "lastBar": 1796802300000,
+  "lastBar": 1796857200000,
   "last": {
-    "time": 1796803199999,
-    "close": 275956,
+    "time": 1796858099999,
+    "close": 286960,
     "pattern": null,
-    "support": 272572,
-    "resistance": 277640,
-    "volumeRatio": 0.3457006997485511,
+    "support": 282296,
+    "resistance": 287430,
+    "volumeRatio": 0.6495703160157026,
     "gates": [
       {
         "key": "sample",
@@ -69,7 +69,7 @@
       {
         "key": "c2",
         "label": "Topos e fundos ascendentes (15m)",
-        "ok": true,
+        "ok": false,
         "fail": "15m sem topos e fundos ascendentes"
       },
       {
@@ -81,7 +81,7 @@
       {
         "key": "c4",
         "label": "Estrutura de alta preservada",
-        "ok": true,
+        "ok": false,
         "fail": "Correção rompeu o último fundo — estrutura comprometida"
       },
       {
@@ -116,30 +116,30 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.64)",
-        "ok": true,
+        "label": "R:R depois dos custos (1.34)",
+        "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
     ],
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 275956,
-      "stop": 271108.0355470649,
-      "tp": 285651.9289058702,
-      "invalidation": 271380,
-      "qty": 0.00018,
-      "notional": 49.67208,
-      "costs": 0.11921299200000002,
-      "riskFin": 0.9918465935283166,
-      "retFin": 1.6260542110566332,
-      "netRR": 1.6394210774795692,
-      "riskUnit": 4847.964452935092,
+      "entry": 286960,
+      "stop": 284516.0317958234,
+      "tp": 291847.93640835315,
+      "invalidation": 282296,
+      "qty": 0.00031,
+      "notional": 88.9576,
+      "costs": 0.21349824,
+      "riskFin": 0.971128383294739,
+      "retFin": 1.301762046589478,
+      "netRR": 1.3404633918462983,
+      "riskUnit": 2443.9682041765773,
       "riskAmt": 1
     },
     "decision": "WAIT",
     "market": {
-      "base": "Tendência de alta",
+      "base": "Lateralização",
       "context": [
         {
           "minutes": 60,
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1796803220680
+  "updatedAt": 1796858493878
 }
