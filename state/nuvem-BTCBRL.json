@@ -11,16 +11,16 @@
       "tradesDay": 0,
       "lossStreak": 0
     },
-    "day": 20800
+    "day": 20801
   },
-  "lastBar": 1797183000000,
+  "lastBar": 1797232500000,
   "last": {
-    "time": 1797183899999,
-    "close": 275834,
+    "time": 1797233399999,
+    "close": 271936,
     "pattern": null,
-    "support": 273276,
-    "resistance": 277115,
-    "volumeRatio": 0.8352105191378897,
+    "support": 271133,
+    "resistance": 273971,
+    "volumeRatio": 1.5195435213421862,
     "gates": [
       {
         "key": "sample",
@@ -105,7 +105,7 @@
       {
         "key": "c8",
         "label": "Espaço até a resistência",
-        "ok": false,
+        "ok": true,
         "fail": "Pouco espaço até a próxima resistência"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.42)",
+        "label": "R:R depois dos custos (0.09)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,17 +124,17 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 275834,
-      "stop": 273081.6433404747,
-      "tp": 281338.7133190506,
-      "invalidation": 273276,
-      "qty": 0.00029,
-      "notional": 79.99186,
-      "costs": 0.19198046400000002,
-      "riskFin": 0.990163895262339,
-      "retFin": 1.404386398524678,
-      "netRR": 1.4183373128875727,
-      "riskUnit": 2752.356659525307,
+      "entry": 271936,
+      "stop": 271565.64222909836,
+      "tp": 272676.7155418033,
+      "invalidation": 271133,
+      "qty": 0.00072,
+      "notional": 195.79392,
+      "costs": 0.4699054080000001,
+      "riskFin": 0.7365630030491802,
+      "retFin": 0.06340978209836018,
+      "netRR": 0.08608874167703251,
+      "riskUnit": 370.357770901639,
       "riskAmt": 1
     },
     "decision": "WAIT",
@@ -143,11 +143,11 @@
       "context": [
         {
           "minutes": 60,
-          "label": "Tendência de alta"
+          "label": "Tendência de baixa"
         },
         {
           "minutes": 240,
-          "label": "Lateralização"
+          "label": "Possível reversão"
         }
       ]
     },
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1797184323807
+  "updatedAt": 1797233612870
 }
