@@ -11,16 +11,16 @@
       "tradesDay": 0,
       "lossStreak": 0
     },
-    "day": 20801
+    "day": 20802
   },
-  "lastBar": 1797232500000,
+  "lastBar": 1797306300000,
   "last": {
-    "time": 1797233399999,
-    "close": 271936,
+    "time": 1797307199999,
+    "close": 261524,
     "pattern": null,
-    "support": 271133,
-    "resistance": 273971,
-    "volumeRatio": 1.5195435213421862,
+    "support": 263300,
+    "resistance": 264789,
+    "volumeRatio": 0.46164800296133995,
     "gates": [
       {
         "key": "sample",
@@ -81,7 +81,7 @@
       {
         "key": "c4",
         "label": "Estrutura de alta preservada",
-        "ok": true,
+        "ok": false,
         "fail": "Correção rompeu o último fundo — estrutura comprometida"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (0.09)",
+        "label": "R:R depois dos custos (0.39)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,22 +124,22 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 271936,
-      "stop": 271565.64222909836,
-      "tp": 272676.7155418033,
-      "invalidation": 271133,
-      "qty": 0.00072,
-      "notional": 195.79392,
-      "costs": 0.4699054080000001,
-      "riskFin": 0.7365630030491802,
-      "retFin": 0.06340978209836018,
-      "netRR": 0.08608874167703251,
-      "riskUnit": 370.357770901639,
+      "entry": 261524,
+      "stop": 260979.36163006793,
+      "tp": 262613.27673986414,
+      "invalidation": 263300,
+      "qty": 0.00074,
+      "notional": 193.52776,
+      "costs": 0.46446662400000005,
+      "riskFin": 0.8674990177497335,
+      "retFin": 0.3415981634994668,
+      "netRR": 0.3937735449955462,
+      "riskUnit": 544.6383699320722,
       "riskAmt": 1
     },
     "decision": "WAIT",
     "market": {
-      "base": "Tendência de baixa",
+      "base": "Lateralização",
       "context": [
         {
           "minutes": 60,
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1797233612870
+  "updatedAt": 1797307487523
 }
