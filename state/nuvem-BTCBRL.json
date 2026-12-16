@@ -13,14 +13,14 @@
     },
     "day": 20803
   },
-  "lastBar": 1797420600000,
+  "lastBar": 1797453000000,
   "last": {
-    "time": 1797421499999,
-    "close": 254710,
+    "time": 1797453899999,
+    "close": 252775,
     "pattern": null,
-    "support": 252900,
-    "resistance": 258287,
-    "volumeRatio": 1.971613753261692,
+    "support": 245700,
+    "resistance": null,
+    "volumeRatio": 0.41100815116739786,
     "gates": [
       {
         "key": "sample",
@@ -81,7 +81,7 @@
       {
         "key": "c4",
         "label": "Estrutura de alta preservada",
-        "ok": false,
+        "ok": true,
         "fail": "Correção rompeu o último fundo — estrutura comprometida"
       },
       {
@@ -105,7 +105,7 @@
       {
         "key": "c8",
         "label": "Espaço até a resistência",
-        "ok": false,
+        "ok": true,
         "fail": "Pouco espaço até a próxima resistência"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.32)",
+        "label": "R:R depois dos custos (1.18)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,17 +124,17 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 254710,
-      "stop": 252606.80877061313,
-      "tp": 258916.38245877373,
-      "invalidation": 252900,
-      "qty": 0.00036,
-      "notional": 91.6956,
-      "costs": 0.22006944,
-      "riskFin": 0.9772182825792719,
-      "retFin": 1.2942282451585438,
-      "netRR": 1.3244003599099223,
-      "riskUnit": 2103.1912293868663,
+      "entry": 252775,
+      "stop": 251164.86104257678,
+      "tp": 255995.27791484643,
+      "invalidation": 245700,
+      "qty": 0.00045,
+      "notional": 113.74875,
+      "costs": 0.27299700000000005,
+      "riskFin": 0.9975595308404474,
+      "retFin": 1.1761280616808945,
+      "netRR": 1.1790053879691798,
+      "riskUnit": 1610.1389574232162,
       "riskAmt": 1
     },
     "decision": "WAIT",
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1797422012387
+  "updatedAt": 1797454520391
 }
