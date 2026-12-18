@@ -13,14 +13,14 @@
     },
     "day": 20805
   },
-  "lastBar": 1797559200000,
+  "lastBar": 1797581700000,
   "last": {
-    "time": 1797560099999,
-    "close": 255678,
+    "time": 1797582599999,
+    "close": 253375,
     "pattern": null,
-    "support": 252953,
-    "resistance": 258140,
-    "volumeRatio": 0.7144310825844475,
+    "support": 253909,
+    "resistance": 255908,
+    "volumeRatio": 1.4073005307945068,
     "gates": [
       {
         "key": "sample",
@@ -81,7 +81,7 @@
       {
         "key": "c4",
         "label": "Estrutura de alta preservada",
-        "ok": true,
+        "ok": false,
         "fail": "Correção rompeu o último fundo — estrutura comprometida"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (0.53)",
+        "label": "R:R depois dos custos (-0.26)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,26 +124,26 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 255678,
-      "stop": 255035.34441748116,
-      "tp": 256963.31116503768,
-      "invalidation": 252953,
-      "qty": 0.00076,
-      "notional": 194.31528,
-      "costs": 0.466356672,
-      "riskFin": 0.954774914714319,
-      "retFin": 0.5104798134286379,
-      "netRR": 0.5346598507789452,
-      "riskUnit": 642.6555825188407,
+      "entry": 253375,
+      "stop": 253177.3414402574,
+      "tp": 253770.31711948517,
+      "invalidation": 253909,
+      "qty": 0.00077,
+      "notional": 195.09875,
+      "costs": 0.468237,
+      "riskFin": 0.6204340910017923,
+      "retFin": -0.16384281799641548,
+      "netRR": -0.26407771650952394,
+      "riskUnit": 197.65855974258739,
       "riskAmt": 1
     },
     "decision": "WAIT",
     "market": {
-      "base": "Tendência de baixa",
+      "base": "Possível reversão",
       "context": [
         {
           "minutes": 60,
-          "label": "Possível reversão"
+          "label": "Lateralização"
         },
         {
           "minutes": 240,
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1797560554044
+  "updatedAt": 1797583262352
 }
