@@ -13,14 +13,14 @@
     },
     "day": 20806
   },
-  "lastBar": 1797646500000,
+  "lastBar": 1797668100000,
   "last": {
-    "time": 1797647399999,
-    "close": 268000,
+    "time": 1797668999999,
+    "close": 269298,
     "pattern": null,
-    "support": 263804,
-    "resistance": 269635,
-    "volumeRatio": 0.4428863506068007,
+    "support": 269070,
+    "resistance": 269400,
+    "volumeRatio": 0.403935469587452,
     "gates": [
       {
         "key": "sample",
@@ -75,7 +75,7 @@
       {
         "key": "c3",
         "label": "Correção (pullback)",
-        "ok": false,
+        "ok": true,
         "fail": "Sem correção relevante (pullback)"
       },
       {
@@ -87,7 +87,7 @@
       {
         "key": "c5",
         "label": "Perto do suporte",
-        "ok": false,
+        "ok": true,
         "fail": "Preço longe de um suporte relevante"
       },
       {
@@ -116,25 +116,25 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.63)",
-        "ok": true,
+        "label": "R:R depois dos custos (0.85)",
+        "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
     ],
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 268000,
-      "stop": 263419.7876580037,
-      "tp": 277160.42468399263,
-      "invalidation": 260031,
-      "qty": 0.00019,
-      "notional": 50.92,
-      "costs": 0.12220800000000001,
-      "riskFin": 0.9924483449793003,
-      "retFin": 1.6182726899586006,
-      "netRR": 1.6305863152931683,
-      "riskUnit": 4580.212341996317,
+      "entry": 269298,
+      "stop": 268254.1492147899,
+      "tp": 271385.7015704202,
+      "invalidation": 267585,
+      "qty": 0.00059,
+      "notional": 158.88582,
+      "costs": 0.381325968,
+      "riskFin": 0.9971979312739523,
+      "retFin": 0.8504179585479044,
+      "netRR": 0.8528075840083906,
+      "riskUnit": 1043.8507852100884,
       "riskAmt": 1
     },
     "decision": "WAIT",
@@ -147,7 +147,7 @@
         },
         {
           "minutes": 240,
-          "label": "Tendência de baixa"
+          "label": "Lateralização"
         }
       ]
     },
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1797647675775
+  "updatedAt": 1797669560241
 }
