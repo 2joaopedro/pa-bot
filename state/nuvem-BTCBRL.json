@@ -11,16 +11,16 @@
       "tradesDay": 0,
       "lossStreak": 0
     },
-    "day": 20806
+    "day": 20807
   },
-  "lastBar": 1797715800000,
+  "lastBar": 1797725700000,
   "last": {
-    "time": 1797716699999,
-    "close": 270471,
-    "pattern": null,
-    "support": 268150,
-    "resistance": null,
-    "volumeRatio": 0.16966049629435076,
+    "time": 1797726599999,
+    "close": 268000,
+    "pattern": "Martelo",
+    "support": 269246,
+    "resistance": 270637,
+    "volumeRatio": 0.1618211984873171,
     "gates": [
       {
         "key": "sample",
@@ -75,7 +75,7 @@
       {
         "key": "c3",
         "label": "Correção (pullback)",
-        "ok": false,
+        "ok": true,
         "fail": "Sem correção relevante (pullback)"
       },
       {
@@ -93,7 +93,7 @@
       {
         "key": "c6",
         "label": "Candle de retomada",
-        "ok": false,
+        "ok": true,
         "fail": "Sem candle fechado de retomada compradora"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.17)",
+        "label": "R:R depois dos custos (0.20)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,17 +124,17 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 270471,
-      "stop": 268765.76934216544,
-      "tp": 273881.4613156691,
-      "invalidation": 268150,
-      "qty": 0.00042,
-      "notional": 113.59782,
-      "costs": 0.272634768,
-      "riskFin": 0.9888316442905152,
-      "retFin": 1.15975898458103,
-      "netRR": 1.1728578785655217,
-      "riskUnit": 1705.2306578345597,
+      "entry": 268000,
+      "stop": 267568.7381857637,
+      "tp": 268862.5236284726,
+      "invalidation": 269246,
+      "qty": 0.00073,
+      "notional": 195.64,
+      "costs": 0.469536,
+      "riskFin": 0.7843571243924929,
+      "retFin": 0.16010624878498586,
+      "netRR": 0.20412417227547047,
+      "riskUnit": 431.2618142362917,
       "riskAmt": 1
     },
     "decision": "WAIT",
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1797717436246
+  "updatedAt": 1797727031003
 }
