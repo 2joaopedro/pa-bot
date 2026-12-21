@@ -13,14 +13,14 @@
     },
     "day": 20808
   },
-  "lastBar": 1797844500000,
+  "lastBar": 1797880500000,
   "last": {
-    "time": 1797845399999,
-    "close": 258550,
+    "time": 1797881399999,
+    "close": 253463,
     "pattern": null,
-    "support": 260184,
-    "resistance": 262894,
-    "volumeRatio": 0.7425447394296953,
+    "support": 253736,
+    "resistance": 258702,
+    "volumeRatio": 0.41803922430798046,
     "gates": [
       {
         "key": "sample",
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (0.49)",
+        "label": "R:R depois dos custos (0.11)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,17 +124,17 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 258550,
-      "stop": 257941.01871912373,
-      "tp": 259767.96256175253,
-      "invalidation": 260184,
-      "qty": 0.00075,
-      "notional": 193.9125,
-      "costs": 0.46539,
-      "riskFin": 0.922125960657199,
-      "retFin": 0.448081921314398,
-      "netRR": 0.48592268348572476,
-      "riskUnit": 608.9812808762654,
+      "entry": 253463,
+      "stop": 253105.96172329443,
+      "tp": 254177.07655341114,
+      "invalidation": 253736,
+      "qty": 0.00077,
+      "notional": 195.16651,
+      "costs": 0.468399624,
+      "riskFin": 0.7433190970632895,
+      "retFin": 0.0814393221265789,
+      "netRR": 0.10956172449803855,
+      "riskUnit": 357.03827670557075,
       "riskAmt": 1
     },
     "decision": "WAIT",
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1797846299371
+  "updatedAt": 1797881457761
 }
