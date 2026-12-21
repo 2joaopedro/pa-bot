@@ -13,14 +13,14 @@
     },
     "day": 20808
   },
-  "lastBar": 1797819300000,
+  "lastBar": 1797844500000,
   "last": {
-    "time": 1797820199999,
-    "close": 262747,
+    "time": 1797845399999,
+    "close": 258550,
     "pattern": null,
-    "support": 261387,
-    "resistance": 268749,
-    "volumeRatio": 0.13210198301630877,
+    "support": 260184,
+    "resistance": 262894,
+    "volumeRatio": 0.7425447394296953,
     "gates": [
       {
         "key": "sample",
@@ -81,7 +81,7 @@
       {
         "key": "c4",
         "label": "Estrutura de alta preservada",
-        "ok": true,
+        "ok": false,
         "fail": "Correção rompeu o último fundo — estrutura comprometida"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.07)",
+        "label": "R:R depois dos custos (0.49)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,17 +124,17 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 262747,
-      "stop": 261347.18265952522,
-      "tp": 265546.63468094956,
-      "invalidation": 261387,
-      "qty": 0.00049,
-      "notional": 128.74603,
-      "costs": 0.308990472,
-      "riskFin": 0.994900968832642,
-      "retFin": 1.0628305216652838,
-      "netRR": 1.0682777029681119,
-      "riskUnit": 1399.8173404747795,
+      "entry": 258550,
+      "stop": 257941.01871912373,
+      "tp": 259767.96256175253,
+      "invalidation": 260184,
+      "qty": 0.00075,
+      "notional": 193.9125,
+      "costs": 0.46539,
+      "riskFin": 0.922125960657199,
+      "retFin": 0.448081921314398,
+      "netRR": 0.48592268348572476,
+      "riskUnit": 608.9812808762654,
       "riskAmt": 1
     },
     "decision": "WAIT",
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1797820979242
+  "updatedAt": 1797846299371
 }
