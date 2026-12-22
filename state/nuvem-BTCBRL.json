@@ -11,16 +11,16 @@
       "tradesDay": 0,
       "lossStreak": 0
     },
-    "day": 20808
+    "day": 20809
   },
-  "lastBar": 1797880500000,
+  "lastBar": 1797903000000,
   "last": {
-    "time": 1797881399999,
-    "close": 253463,
-    "pattern": null,
-    "support": 253736,
-    "resistance": 258702,
-    "volumeRatio": 0.41803922430798046,
+    "time": 1797903899999,
+    "close": 254316,
+    "pattern": "Martelo",
+    "support": 254002,
+    "resistance": 255752,
+    "volumeRatio": 0.40187208913238026,
     "gates": [
       {
         "key": "sample",
@@ -87,13 +87,13 @@
       {
         "key": "c5",
         "label": "Perto do suporte",
-        "ok": false,
+        "ok": true,
         "fail": "Preço longe de um suporte relevante"
       },
       {
         "key": "c6",
         "label": "Candle de retomada",
-        "ok": false,
+        "ok": true,
         "fail": "Sem candle fechado de retomada compradora"
       },
       {
@@ -105,7 +105,7 @@
       {
         "key": "c8",
         "label": "Espaço até a resistência",
-        "ok": true,
+        "ok": false,
         "fail": "Pouco espaço até a próxima resistência"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (0.11)",
+        "label": "R:R depois dos custos (0.78)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,17 +124,17 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 253463,
-      "stop": 253105.96172329443,
-      "tp": 254177.07655341114,
-      "invalidation": 253736,
-      "qty": 0.00077,
-      "notional": 195.16651,
-      "costs": 0.468399624,
-      "riskFin": 0.7433190970632895,
-      "retFin": 0.0814393221265789,
-      "netRR": 0.10956172449803855,
-      "riskUnit": 357.03827670557075,
+      "entry": 254316,
+      "stop": 253426.56570541766,
+      "tp": 256094.8685891647,
+      "invalidation": 254002,
+      "qty": 0.00066,
+      "notional": 167.84856,
+      "costs": 0.402836544,
+      "riskFin": 0.9898631784243475,
+      "retFin": 0.7712167248486949,
+      "netRR": 0.7791144692100868,
+      "riskUnit": 889.4342945823446,
       "riskAmt": 1
     },
     "decision": "WAIT",
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1797881457761
+  "updatedAt": 1797904087474
 }
