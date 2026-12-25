@@ -2346,3 +2346,20 @@
 {"time":1798142399999,"close":276253,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
 {"time":1798143299999,"close":275649,"decision":"WAIT","reason":"Contexto dos tempos maiores não está em alta","equity":200}
 {"time":1798144199999,"close":276174,"decision":"WAIT","reason":"Contexto dos tempos maiores não está em alta","equity":200}
+{"time":1798145099999,"close":276594,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798145999999,"close":277591,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798146899999,"close":277182,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798147799999,"close":277044,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798148699999,"close":277076,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798149599999,"close":277600,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798150499999,"close":278964,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798151399999,"close":282002,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798152299999,"close":279300,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798153199999,"close":280099,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798154099999,"close":280887,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798154999999,"close":280586,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798155899999,"close":281721,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798156799999,"close":281002,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798157699999,"close":280589,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798158599999,"close":280847,"decision":"WAIT","reason":"15m sem topos e fundos ascendentes","equity":200}
+{"time":1798159499999,"close":281444,"decision":"WAIT","reason":"15m sem topos e fundos ascendentes","equity":200}
