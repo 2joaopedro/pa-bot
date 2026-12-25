@@ -13,14 +13,14 @@
     },
     "day": 20812
   },
-  "lastBar": 1798209900000,
+  "lastBar": 1798229700000,
   "last": {
-    "time": 1798210799999,
-    "close": 282465,
+    "time": 1798230599999,
+    "close": 281921,
     "pattern": null,
-    "support": 282100,
-    "resistance": 284904,
-    "volumeRatio": 1.3065683188513242,
+    "support": 281769,
+    "resistance": 282940,
+    "volumeRatio": 0.8378447168332511,
     "gates": [
       {
         "key": "sample",
@@ -105,7 +105,7 @@
       {
         "key": "c8",
         "label": "Espaço até a resistência",
-        "ok": true,
+        "ok": false,
         "fail": "Pouco espaço até a próxima resistência"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (0.57)",
+        "label": "R:R depois dos custos (0.52)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,22 +124,22 @@
     "allOk": false,
     "reason": "15m sem topos e fundos ascendentes",
     "plan": {
-      "entry": 282465,
-      "stop": 281723.70378349547,
-      "tp": 283947.59243300906,
-      "invalidation": 282100,
+      "entry": 281921,
+      "stop": 281224.31017386744,
+      "tp": 283314.3796522651,
+      "invalidation": 281769,
       "qty": 0.00069,
-      "notional": 194.90085,
-      "costs": 0.46776204000000005,
-      "riskFin": 0.979256429388127,
-      "retFin": 0.555226738776254,
-      "netRR": 0.5669880963898074,
-      "riskUnit": 741.2962165045319,
+      "notional": 194.52549,
+      "costs": 0.46686117600000004,
+      "riskFin": 0.947577156031463,
+      "retFin": 0.4945707840629258,
+      "netRR": 0.5219319407553387,
+      "riskUnit": 696.689826132555,
       "riskAmt": 1
     },
     "decision": "WAIT",
     "market": {
-      "base": "Tendência de baixa",
+      "base": "Lateralização",
       "context": [
         {
           "minutes": 60,
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1798211179531
+  "updatedAt": 1798230926637
 }
