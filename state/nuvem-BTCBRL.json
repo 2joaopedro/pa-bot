@@ -13,14 +13,14 @@
     },
     "day": 20813
   },
-  "lastBar": 1798265700000,
+  "lastBar": 1798291800000,
   "last": {
-    "time": 1798266599999,
-    "close": 279019,
+    "time": 1798292699999,
+    "close": 281600,
     "pattern": null,
-    "support": 277810,
-    "resistance": 279912,
-    "volumeRatio": 0.6161332999690431,
+    "support": 280865,
+    "resistance": 282045,
+    "volumeRatio": 0.6544517048225214,
     "gates": [
       {
         "key": "sample",
@@ -69,7 +69,7 @@
       {
         "key": "c2",
         "label": "Topos e fundos ascendentes (15m)",
-        "ok": false,
+        "ok": true,
         "fail": "15m sem topos e fundos ascendentes"
       },
       {
@@ -81,7 +81,7 @@
       {
         "key": "c4",
         "label": "Estrutura de alta preservada",
-        "ok": true,
+        "ok": false,
         "fail": "Correção rompeu o último fundo — estrutura comprometida"
       },
       {
@@ -105,7 +105,7 @@
       {
         "key": "c8",
         "label": "Espaço até a resistência",
-        "ok": true,
+        "ok": false,
         "fail": "Pouco espaço até a próxima resistência"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (0.17)",
+        "label": "R:R depois dos custos (0.48)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,26 +124,26 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 279019,
-      "stop": 278590.79612960573,
-      "tp": 279875.40774078853,
-      "invalidation": 277810,
-      "qty": 0.0007,
-      "notional": 195.3133,
-      "costs": 0.46875192000000004,
-      "riskFin": 0.7684946292759871,
-      "retFin": 0.13073349855197397,
-      "netRR": 0.17011634638896617,
-      "riskUnit": 428.20387039426714,
+      "entry": 281600,
+      "stop": 280944.2978501178,
+      "tp": 282911.4042997644,
+      "invalidation": 280638,
+      "qty": 0.00069,
+      "notional": 194.304,
+      "costs": 0.46632960000000007,
+      "riskFin": 0.9187640834187278,
+      "retFin": 0.43853936683745537,
+      "netRR": 0.47731444312194615,
+      "riskUnit": 655.7021498822141,
       "riskAmt": 1
     },
     "decision": "WAIT",
     "market": {
-      "base": "Tendência de baixa",
+      "base": "Tendência de alta",
       "context": [
         {
           "minutes": 60,
-          "label": "Lateralização"
+          "label": "Tendência de baixa"
         },
         {
           "minutes": 240,
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1798267482341
+  "updatedAt": 1798292843206
 }
