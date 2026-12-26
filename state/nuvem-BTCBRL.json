@@ -13,14 +13,14 @@
     },
     "day": 20813
   },
-  "lastBar": 1798308900000,
+  "lastBar": 1798322400000,
   "last": {
-    "time": 1798309799999,
-    "close": 283785,
+    "time": 1798323299999,
+    "close": 281438,
     "pattern": null,
-    "support": 282909,
-    "resistance": null,
-    "volumeRatio": 0.5079391047891085,
+    "support": 281925,
+    "resistance": 284235,
+    "volumeRatio": 0.6620612364172981,
     "gates": [
       {
         "key": "sample",
@@ -75,13 +75,13 @@
       {
         "key": "c3",
         "label": "Correção (pullback)",
-        "ok": false,
+        "ok": true,
         "fail": "Sem correção relevante (pullback)"
       },
       {
         "key": "c4",
         "label": "Estrutura de alta preservada",
-        "ok": true,
+        "ok": false,
         "fail": "Correção rompeu o último fundo — estrutura comprometida"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.18)",
+        "label": "R:R depois dos custos (0.68)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,17 +124,17 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 283785,
-      "stop": 281961.2299581319,
-      "tp": 287432.5400837362,
-      "invalidation": 281688,
-      "qty": 0.00039,
-      "notional": 110.67614999999999,
-      "costs": 0.26562276,
-      "riskFin": 0.9768930763285553,
-      "retFin": 1.1569178726571105,
-      "netRR": 1.1842830097692372,
-      "riskUnit": 1823.7700418680906,
+      "entry": 281438,
+      "stop": 280577.8917647088,
+      "tp": 283158.2164705824,
+      "invalidation": 281925,
+      "qty": 0.00065,
+      "notional": 182.9347,
+      "costs": 0.43904328000000004,
+      "riskFin": 0.9981136329392835,
+      "retFin": 0.6790974258785668,
+      "netRR": 0.6803808739479237,
+      "riskUnit": 860.1082352912053,
       "riskAmt": 1
     },
     "decision": "WAIT",
@@ -143,7 +143,7 @@
       "context": [
         {
           "minutes": 60,
-          "label": "Tendência de baixa"
+          "label": "Lateralização"
         },
         {
           "minutes": 240,
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1798310563842
+  "updatedAt": 1798324086992
 }
