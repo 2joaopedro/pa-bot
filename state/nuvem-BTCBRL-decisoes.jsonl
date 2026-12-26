@@ -2442,3 +2442,19 @@
 {"time":1798228799999,"close":282497,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
 {"time":1798229699999,"close":282021,"decision":"WAIT","reason":"15m sem topos e fundos ascendentes","equity":200}
 {"time":1798230599999,"close":281921,"decision":"WAIT","reason":"15m sem topos e fundos ascendentes","equity":200}
+{"time":1798231499999,"close":282261,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798232399999,"close":282135,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798233299999,"close":282543,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798234199999,"close":284189,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798235099999,"close":284331,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798235999999,"close":284361,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798236899999,"close":286166,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798237799999,"close":284784,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798238699999,"close":284995,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798239599999,"close":285185,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798240499999,"close":285666,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798241399999,"close":284839,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798242299999,"close":285401,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798243199999,"close":285031,"decision":"WAIT","reason":"Dados desatualizados — aguardando conexão","equity":200}
+{"time":1798244099999,"close":284180,"decision":"WAIT","reason":"Correção rompeu o último fundo — estrutura comprometida","equity":200}
+{"time":1798244999999,"close":284425,"decision":"WAIT","reason":"Correção rompeu o último fundo — estrutura comprometida","equity":200}
