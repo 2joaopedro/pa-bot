@@ -11,16 +11,16 @@
       "tradesDay": 0,
       "lossStreak": 0
     },
-    "day": 20813
+    "day": 20814
   },
-  "lastBar": 1798322400000,
+  "lastBar": 1798335000000,
   "last": {
-    "time": 1798323299999,
-    "close": 281438,
+    "time": 1798335899999,
+    "close": 281103,
     "pattern": null,
-    "support": 281925,
-    "resistance": 284235,
-    "volumeRatio": 0.6620612364172981,
+    "support": 279863,
+    "resistance": 282550,
+    "volumeRatio": 0.38530952415887776,
     "gates": [
       {
         "key": "sample",
@@ -81,7 +81,7 @@
       {
         "key": "c4",
         "label": "Estrutura de alta preservada",
-        "ok": false,
+        "ok": true,
         "fail": "Correção rompeu o último fundo — estrutura comprometida"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (0.68)",
+        "label": "R:R depois dos custos (-0.13)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,17 +124,17 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 281438,
-      "stop": 280577.8917647088,
-      "tp": 283158.2164705824,
-      "invalidation": 281925,
-      "qty": 0.00065,
-      "notional": 182.9347,
-      "costs": 0.43904328000000004,
-      "riskFin": 0.9981136329392835,
-      "retFin": 0.6790974258785668,
-      "netRR": 0.6803808739479237,
-      "riskUnit": 860.1082352912053,
+      "entry": 281103,
+      "stop": 280826.48223098106,
+      "tp": 281656.0355380379,
+      "invalidation": 279863,
+      "qty": 0.00069,
+      "notional": 193.96106999999998,
+      "costs": 0.465506568,
+      "riskFin": 0.6563038286230719,
+      "retFin": -0.08391204675385616,
+      "netRR": -0.1278554887145851,
+      "riskUnit": 276.5177690189448,
       "riskAmt": 1
     },
     "decision": "WAIT",
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1798324086992
+  "updatedAt": 1798336159784
 }
