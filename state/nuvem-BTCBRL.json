@@ -13,14 +13,14 @@
     },
     "day": 20814
   },
-  "lastBar": 1798384500000,
+  "lastBar": 1798400700000,
   "last": {
-    "time": 1798385399999,
-    "close": 285075,
+    "time": 1798401599999,
+    "close": 286494,
     "pattern": null,
-    "support": 281377,
-    "resistance": 286059,
-    "volumeRatio": 0.6158632413986252,
+    "support": 285504,
+    "resistance": 287374,
+    "volumeRatio": 0.40964828245574175,
     "gates": [
       {
         "key": "sample",
@@ -69,7 +69,7 @@
       {
         "key": "c2",
         "label": "Topos e fundos ascendentes (15m)",
-        "ok": false,
+        "ok": true,
         "fail": "15m sem topos e fundos ascendentes"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.02)",
+        "label": "R:R depois dos custos (0.46)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,22 +124,22 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 285075,
-      "stop": 283655.8565758313,
-      "tp": 287913.2868483374,
-      "invalidation": 281377,
-      "qty": 0.00047,
-      "notional": 133.98525,
-      "costs": 0.32156460000000003,
-      "riskFin": 0.9885620093592866,
-      "retFin": 1.012430218718573,
-      "netRR": 1.0241443724655734,
-      "riskUnit": 1419.1434241686948,
+      "entry": 286494,
+      "stop": 285845.4185174759,
+      "tp": 287791.1629650482,
+      "invalidation": 284481,
+      "qty": 0.00068,
+      "notional": 194.81592,
+      "costs": 0.46755820800000003,
+      "riskFin": 0.9085936161163952,
+      "retFin": 0.41451260823279024,
+      "netRR": 0.45621342796193404,
+      "riskUnit": 648.5814825241105,
       "riskAmt": 1
     },
     "decision": "WAIT",
     "market": {
-      "base": "Tendência de baixa",
+      "base": "Tendência de alta",
       "context": [
         {
           "minutes": 60,
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1798385777989
+  "updatedAt": 1798402042546
 }
