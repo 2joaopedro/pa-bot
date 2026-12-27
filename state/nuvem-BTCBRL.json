@@ -13,14 +13,14 @@
     },
     "day": 20814
   },
-  "lastBar": 1798359300000,
+  "lastBar": 1798384500000,
   "last": {
-    "time": 1798360199999,
-    "close": 283800,
+    "time": 1798385399999,
+    "close": 285075,
     "pattern": null,
-    "support": 281786,
-    "resistance": null,
-    "volumeRatio": 2.926737839620944,
+    "support": 281377,
+    "resistance": 286059,
+    "volumeRatio": 0.6158632413986252,
     "gates": [
       {
         "key": "sample",
@@ -105,7 +105,7 @@
       {
         "key": "c8",
         "label": "Espaço até a resistência",
-        "ok": true,
+        "ok": false,
         "fail": "Pouco espaço até a próxima resistência"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.22)",
+        "label": "R:R depois dos custos (1.02)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,26 +124,26 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 283800,
-      "stop": 281867.8304662889,
-      "tp": 287664.3390674222,
-      "invalidation": 280373,
-      "qty": 0.00038,
-      "notional": 107.84400000000001,
-      "costs": 0.25882560000000004,
-      "riskFin": 0.9930500228102186,
-      "retFin": 1.2096232456204372,
-      "netRR": 1.2180889359403477,
-      "riskUnit": 1932.1695337111014,
+      "entry": 285075,
+      "stop": 283655.8565758313,
+      "tp": 287913.2868483374,
+      "invalidation": 281377,
+      "qty": 0.00047,
+      "notional": 133.98525,
+      "costs": 0.32156460000000003,
+      "riskFin": 0.9885620093592866,
+      "retFin": 1.012430218718573,
+      "netRR": 1.0241443724655734,
+      "riskUnit": 1419.1434241686948,
       "riskAmt": 1
     },
     "decision": "WAIT",
     "market": {
-      "base": "Lateralização",
+      "base": "Tendência de baixa",
       "context": [
         {
           "minutes": 60,
-          "label": "Lateralização"
+          "label": "Tendência de alta"
         },
         {
           "minutes": 240,
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1798360216660
+  "updatedAt": 1798385777989
 }
