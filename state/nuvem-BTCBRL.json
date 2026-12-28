@@ -13,14 +13,14 @@
     },
     "day": 20815
   },
-  "lastBar": 1798435800000,
+  "lastBar": 1798471800000,
   "last": {
-    "time": 1798436699999,
-    "close": 275697,
+    "time": 1798472699999,
+    "close": 276398,
     "pattern": null,
-    "support": 274826,
-    "resistance": 276963,
-    "volumeRatio": 0.46574979227450564,
+    "support": 276255,
+    "resistance": 278444,
+    "volumeRatio": 1.2050910730723097,
     "gates": [
       {
         "key": "sample",
@@ -69,7 +69,7 @@
       {
         "key": "c2",
         "label": "Topos e fundos ascendentes (15m)",
-        "ok": false,
+        "ok": true,
         "fail": "15m sem topos e fundos ascendentes"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.08)",
+        "label": "R:R depois dos custos (1.19)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,30 +124,30 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 275697,
-      "stop": 274204.1165612597,
-      "tp": 278682.76687748055,
-      "invalidation": 274826,
-      "qty": 0.00046,
-      "notional": 126.82062,
-      "costs": 0.304369488,
-      "riskFin": 0.9910958698205266,
-      "retFin": 1.0690832756410529,
-      "netRR": 1.0786880545013762,
-      "riskUnit": 1492.8834387402749,
+      "entry": 276398,
+      "stop": 274607.85397395823,
+      "tp": 279978.29205208353,
+      "invalidation": 274873,
+      "qty": 0.0004,
+      "notional": 110.5592,
+      "costs": 0.26534208000000004,
+      "riskFin": 0.9814004904167065,
+      "retFin": 1.166774740833413,
+      "netRR": 1.1888874646251664,
+      "riskUnit": 1790.1460260417662,
       "riskAmt": 1
     },
     "decision": "WAIT",
     "market": {
-      "base": "Tendência de baixa",
+      "base": "Tendência de alta",
       "context": [
         {
           "minutes": 60,
-          "label": "Possível reversão"
+          "label": "Tendência de baixa"
         },
         {
           "minutes": 240,
-          "label": "Lateralização"
+          "label": "Possível reversão"
         }
       ]
     },
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1798437080005
+  "updatedAt": 1798473564487
 }
