@@ -13,14 +13,14 @@
     },
     "day": 20818
   },
-  "lastBar": 1798686900000,
+  "lastBar": 1798714800000,
   "last": {
-    "time": 1798687799999,
-    "close": 291041,
+    "time": 1798715699999,
+    "close": 291934,
     "pattern": null,
-    "support": 287835,
-    "resistance": 291768,
-    "volumeRatio": 0.23718976317051027,
+    "support": 289728,
+    "resistance": 293926,
+    "volumeRatio": 1.282543042650111,
     "gates": [
       {
         "key": "sample",
@@ -81,7 +81,7 @@
       {
         "key": "c4",
         "label": "Estrutura de alta preservada",
-        "ok": false,
+        "ok": true,
         "fail": "Correção rompeu o último fundo — estrutura comprometida"
       },
       {
@@ -116,7 +116,7 @@
       },
       {
         "key": "c10",
-        "label": "R:R depois dos custos (1.34)",
+        "label": "R:R depois dos custos (1.14)",
         "ok": false,
         "fail": "R:R depois dos custos abaixo do mínimo"
       }
@@ -124,22 +124,22 @@
     "allOk": false,
     "reason": "Contexto dos tempos maiores não está em alta",
     "plan": {
-      "entry": 291041,
-      "stop": 288579.73943088105,
-      "tp": 295963.5211382379,
-      "invalidation": 287835,
-      "qty": 0.00031,
-      "notional": 90.22271,
-      "costs": 0.21653450400000004,
-      "riskFin": 0.9795252804268755,
-      "retFin": 1.3094470488537509,
-      "netRR": 1.3368180229948696,
-      "riskUnit": 2461.260569118953,
+      "entry": 291934,
+      "stop": 290176.49822338525,
+      "tp": 295449.0035532295,
+      "invalidation": 289728,
+      "qty": 0.0004,
+      "notional": 116.7736,
+      "costs": 0.28025664000000006,
+      "riskFin": 0.9832573506459003,
+      "retFin": 1.1257447812918002,
+      "netRR": 1.1449136693992679,
+      "riskUnit": 1757.5017766147503,
       "riskAmt": 1
     },
     "decision": "WAIT",
     "market": {
-      "base": "Lateralização",
+      "base": "Tendência de baixa",
       "context": [
         {
           "minutes": 60,
@@ -164,5 +164,5 @@
     "equity": 200,
     "events": []
   },
-  "updatedAt": 1798687833959
+  "updatedAt": 1798716598986
 }
